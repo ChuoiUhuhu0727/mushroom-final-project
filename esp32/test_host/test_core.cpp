@@ -28,7 +28,7 @@ static void testFsm() {
   { Rig r; r.h = 70; r.run(2000); r.run(59000); CHECK(r.f.mist);                       // 60 s limit
     r.run(1500); CHECK(!r.f.mist);
     r.run(27000); CHECK(!r.f.mist); r.run(5000); CHECK(r.f.mist); }                    // 30 s rest
-  { Rig r; r.h = 93; r.run(2000); CHECK(r.f.state == State::VENTING && r.f.fan == 80 && !r.f.mist);
+  { Rig r; r.h = 93; r.run(2000); CHECK(r.f.state == State::VENTING && r.f.fan == FAN_AUTO_PCT && !r.f.mist);
     r.h = 87; r.run(2000); CHECK(r.f.state == State::IDLE && r.f.fan == 0); }
   { Rig r; r.t = 31; r.run(2000); CHECK(r.f.state == State::VENTING);
     r.t = 29.5f; r.run(4000); CHECK(r.f.state == State::VENTING);

@@ -4,9 +4,15 @@
 
 static constexpr uint8_t FAN_CHANNEL = 0;
 
+// Percent asked for -> 8-bit PWM value. 0 is really off.
+static uint32_t fanDuty(uint8_t pct) {
+  if (pct == 0) return 0;
+  return (FAN_MIN_DUTY + (100 - FAN_MIN_DUTY) * pct / 100) * 255 / 100;
+}
+
 static void writeOutputs(const Fsm& f) {
   digitalWrite(PIN_MIST, f.mist == MIST_ACTIVE_HIGH ? HIGH : LOW);
-  ledcWrite(FAN_CHANNEL, f.fan * 255 / 100);
+  ledcWrite(FAN_CHANNEL, fanDuty(f.fan));
 }
 
 static void handle(Fsm& f, const Event& e, uint32_t now) {
@@ -28,7 +34,7 @@ void controlTask(void*) {
   Fsm fsm;
   State lastState = fsm.state;
   Mode lastMode = fsm.mode;
-  ledcSetup(FAN_CHANNEL, 25000, 8);       // 25 kHz: the fan makes no audible whine
+  ledcSetup(FAN_CHANNEL, FAN_PWM_HZ, 8);
   ledcAttachPin(PIN_FAN, FAN_CHANNEL);
   writeOutputs(fsm);
   esp_task_wdt_add(nullptr);

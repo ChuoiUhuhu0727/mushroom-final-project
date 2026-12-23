@@ -40,7 +40,7 @@ def go(new, why):
         rest_until = time.monotonic() + MIST_REST
     print(f"[{time.monotonic() - start:6.1f}] {state} -> {new} ({why})", flush=True)
     state, since = new, time.monotonic()
-    mist, fan = int(new == "MISTING"), 80 if new == "VENTING" else 0
+    mist, fan = int(new == "MISTING"), 100 if new == "VENTING" else 0
 
 
 def on_connect(client, userdata, flags, rc, *a):

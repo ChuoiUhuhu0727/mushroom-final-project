@@ -4,22 +4,31 @@
 #include <stdint.h>
 
 // ---- what is really connected ----
-// false until the level sensor (or a potentiometer) is wired to A0. An open ADC pin
-// reads random values, so without it the tank level is reported as "none".
-constexpr bool HAS_TANK_SENSOR = false;
-constexpr bool MIST_ACTIVE_HIGH = true;       // false for a relay that turns on with LOW
+// WS-V1 water sensor on A0. If its wire falls off, the pin is pulled to 0 and the
+// system stops with a tank fault. Set to false only to run without the sensor.
+constexpr bool HAS_TANK_SENSOR = true;
+constexpr bool MIST_ACTIVE_HIGH = true;       // our 1-channel relay module turns on with HIGH
 
 // ---- pins ----
 constexpr uint8_t PIN_SDA = 11, PIN_SCL = 12;
 constexpr uint8_t PIN_TANK_ADC = 1;           // A0, ADC1 (ADC2 does not work with Wi-Fi)
-constexpr uint8_t PIN_MIST = 6;               // D3
-constexpr uint8_t PIN_FAN = 7;                // D4
-constexpr uint8_t PIN_BUTTON = 0;             // BOOT button, LOW when pressed
+constexpr uint8_t PIN_MIST = 6;               // D3 -> relay IN; the relay switches the USB humidifier
+constexpr uint8_t PIN_FAN = 7;                // D4 -> L298N IN1 (IN2 to GND, ENA jumper on)
+constexpr uint8_t PIN_BUTTON = 5;             // D2, 6x6 push button to GND, LOW when pressed
+constexpr uint8_t PIN_BUTTON_BOOT = 0;        // BOOT button on the board does the same job
 constexpr uint8_t PIN_PIXEL = 45;
 constexpr uint8_t LCD_ADDRESSES[] = {0x21, 0x27, 0x3F};
 
-// ---- tank ADC calibration (raw 0..4095) ----
-constexpr int TANK_RAW_EMPTY = 0, TANK_RAW_FULL = 4095;
+// ---- WS-V1 calibration (raw 0..4095, sensor powered from 3.3 V) ----
+// TODO: STARTING VALUES, NOT MEASURED. Read "raw" in the serial log with the sensor
+// dry, then with the water at the full mark, and write both numbers here.
+constexpr int TANK_RAW_EMPTY = 300, TANK_RAW_FULL = 1800;
+
+// ---- fan 3010 5 V behind the L298N ----
+// The L298N loses more than 1 V, so the 5 V fan cannot start at a low duty cycle.
+// 1..100 % is therefore mapped to FAN_MIN_DUTY..100 %. Tune both on the real fan.
+constexpr uint32_t FAN_PWM_HZ = 500;
+constexpr int FAN_MIN_DUTY = 60;
 
 // ---- state machine ----
 constexpr float H_MIST_ON = 80, H_MIST_OFF = 88, H_VENT_ON = 92, H_VENT_OFF = 88;
@@ -29,7 +38,7 @@ constexpr int TANK_LOW = 10, TANK_OK = 15;    // two levels, so the fault does n
 constexpr int SENSOR_FAIL_LIMIT = 3;
 constexpr uint32_t SENSOR_STALE_MS = 10000;   // no sensor event at all: also a fault
 constexpr uint32_t FAULT_CLEAR_MS = 10000;
-constexpr uint8_t FAN_AUTO_PCT = 80;
+constexpr uint8_t FAN_AUTO_PCT = 100;
 constexpr float AI_MIN_CONF = 0.7f;
 constexpr int AI_EMPTY_LIMIT = 2;
 

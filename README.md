@@ -18,18 +18,24 @@ mist maker, fan, LCD <- ESP32-S3 <--greenhouse/cmd-- Mosquitto <- buttons on the
 
 ## 1. ESP32-S3 (YoloUNO)
 
-Wiring (unplug the power first; all GPIO are 3.3 V):
+Parts and pins (every wire, step by step, in Vietnamese: [docs/DAU_DAY.md](docs/DAU_DAY.md)).
+Unplug the power first; all GPIO are 3.3 V.
 
-| Part | GPIO | Board pin |
+| Part | Connected to | Used for |
 |---|---|---|
-| DHT20 and LCD 16x2 | SDA 11, SCL 12 | I2C port |
-| Tank level sensor or potentiometer | 1 | A0 |
-| Mist maker relay or LED | 6 | D3 |
-| Fan MOSFET or LED (PWM) | 7 | D4 |
-| AUTO/MANUAL, fault reset | 0 | BOOT button |
+| DHT20 | I2C port: SDA GPIO11, SCL GPIO12 | temperature, humidity |
+| LCD 16x2 (I2C) | the same I2C bus | local display |
+| WS-V1 water sensor | S to A0 (GPIO1), + to **3.3 V** | water level, analog |
+| 1-channel 5 V relay, active HIGH | IN to D3 (GPIO6) | switches the humidifier supply |
+| USB-C humidifier, 5 V | relay COM and NO, own USB charger | misting |
+| L298N | IN1 to D4 (GPIO7), IN2 to GND | drives the fan with PWM |
+| Fan 3010, 5 V | L298N OUT1, OUT2 | ventilation |
+| 6x6 push button | D2 (GPIO5) to GND | AUTO/MANUAL, fault reset |
+| Raspberry Pi 4 | Wi-Fi | MQTT broker, database, dashboard |
 
 1. Copy `esp32/include/secrets.h.example` to `secrets.h`; fill in the 2.4 GHz Wi-Fi and the broker IP.
-2. In `include/config.h` set `HAS_TANK_SENSOR` to `true` only when something is wired to A0.
+2. Calibrate the water sensor: read `raw` in the serial log, dry and full, and put the two
+   numbers in `TANK_RAW_EMPTY` and `TANK_RAW_FULL` in `include/config.h`.
 3. Build, upload, and watch the log:
 
 ```
@@ -75,9 +81,9 @@ python ai/train.py && python ai/export_model.py && python ai/test_model.py
 
 The current model is trained on **simulated data only**; see `ai/data/report.txt`. Accuracy on the real grow house is not known yet.
 
-If an LED replaces the mist maker, humidity cannot rise, so the AI is expected to report
-`tank_empty` and stop with FAULT after about 30-60 s. That is correct behaviour. Raise the humidity near the DHT20 by
-hand (for example with warm breath) to show the normal case.
+The DHT20 and the humidifier must share one small, partly closed box. In an open room the
+humidity does not rise while misting, and the AI then correctly reports `tank_empty` and stops
+with FAULT after about 30-60 s. The same happens if the humidifier itself did not start.
 
 ## 5. Tests
 

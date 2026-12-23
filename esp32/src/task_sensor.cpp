@@ -1,27 +1,39 @@
 // Sensor task: button every 20 ms, DHT20 and tank level every 2 s.
 #include <DHT20.h>
+#include <driver/adc.h>
+#include <driver/gpio.h>
 #include <esp_task_wdt.h>
 #include "app.h"
 
 static constexpr int ADC_SAMPLES = 16;
 
+static int tankRaw = 0;                  // shown in the log, needed for calibration
+
+static void setupTank() {
+  analogRead(PIN_TANK_ADC);              // configures the pin and the 0..3.1 V range
+  // A loose wire must read 0 (= empty = stop), not a random level. analogRead() would
+  // switch this resistor off again, so readTank() uses adc1_get_raw() instead.
+  gpio_pulldown_en((gpio_num_t)PIN_TANK_ADC);
+}
+
 // Moving average of the last 16 ADC readings, in percent.
 static int readTank() {
   static int buf[ADC_SAMPLES], pos = 0, count = 0;
   static long sum = 0;
-  int raw = analogRead(PIN_TANK_ADC);
+  int raw = adc1_get_raw((adc1_channel_t)digitalPinToAnalogChannel(PIN_TANK_ADC));
   sum += raw - buf[pos];
   buf[pos] = raw;
   pos = (pos + 1) % ADC_SAMPLES;
   if (count < ADC_SAMPLES) count++;
-  return constrain(map(sum / count, TANK_RAW_EMPTY, TANK_RAW_FULL, 0, 100), 0, 100);
+  tankRaw = sum / count;
+  return constrain(map(tankRaw, TANK_RAW_EMPTY, TANK_RAW_FULL, 0, 100), 0, 100);
 }
 
 // True once per press. The level must stay the same for 3 reads (60 ms).
 static bool buttonPressed() {
   static bool stable = false;
   static int same = 0;
-  bool down = digitalRead(PIN_BUTTON) == LOW;
+  bool down = digitalRead(PIN_BUTTON) == LOW || digitalRead(PIN_BUTTON_BOOT) == LOW;
   same = down == stable ? 0 : same + 1;
   if (same < 3) return false;
   same = 0;
@@ -32,7 +44,8 @@ static bool buttonPressed() {
 void sensorTask(void*) {
   DHT20 dht(&Wire);
   pinMode(PIN_BUTTON, INPUT_PULLUP);
-  analogReadResolution(12);
+  pinMode(PIN_BUTTON_BOOT, INPUT_PULLUP);
+  if (HAS_TANK_SENSOR) setupTank();
   esp_task_wdt_add(nullptr);
 
   constexpr uint32_t ROUND = SENSOR_MS / BUTTON_MS;   // 100 steps of 20 ms
@@ -73,10 +86,10 @@ void sensorTask(void*) {
         Sample s{t, h, mist ? 1.0f : 0.0f};
         xQueueOverwrite(aiQueue, &s);
         sendEvent({EV_SENSOR, 0, t, h, 0, tank});
-        logLine("Sensor", "t=%.1f h=%.1f tank=%d", t, h, tank);
+        logLine("Sensor", "t=%.1f h=%.1f tank=%d%% raw=%d", t, h, tank, tankRaw);
       } else {
         sendEvent({EV_SENSOR_FAIL, 0, 0, 0, 0, tank});
-        logLine("Sensor", "DHT20 read failed");
+        logLine("Sensor", "DHT20 read failed, tank=%d%% raw=%d", tank, tankRaw);
       }
     }
     step = (step + 1) % ROUND;
