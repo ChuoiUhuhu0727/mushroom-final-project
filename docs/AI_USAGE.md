@@ -10,3 +10,4 @@
 | 23/12/2026 | Giang | Nạp firmware lên YoloUNO, thử DHT20 và LCD | Claude nạp code, đọc log, sửa lỗi mất dòng log | Cắm board, DHT20 và LCD |
 | 23/12/2026 | Giang | Hiệu chỉnh cảm biến nước WS-V1 trên board thật | Claude đọc số đo, tính ngưỡng, nạp lại | Đấu dây, nhúng cảm biến ở ba mức |
 | 23/12/2026 | Giang | Thử nút nhấn, chuyển sang nút BOOT | Claude dò chân bằng chương trình tạm, sửa code và tài liệu | Quyết định bỏ nút rời, nhấn thử nút BOOT |
+| 23/12/2026 | Giang | Thử relay trên board thật | Claude thu log và đối chiếu | Đấu relay, nhúng cảm biến nước, nghe tiếng relay |

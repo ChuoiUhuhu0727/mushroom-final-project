@@ -1,0 +1,117 @@
+# REAL board, relay on D3, humidifier not connected, 2026-12-23 13:59:40
+[50304] [Sensor] t=24.2 h=62.1 tank=0% raw=0
+[52304] [Sensor] t=24.1 h=62.1 tank=0% raw=0
+[54304] [Sensor] t=24.2 h=62.0 tank=0% raw=0
+[56304] [Sensor] t=24.1 h=61.9 tank=0% raw=0
+[58304] [Sensor] t=24.1 h=61.8 tank=0% raw=0
+[58304] [AI] need_mist conf=1.00 time=183 us (h=61.8 slope=-2.67/min mist=0.00 dh=0.0)
+[60304] [Sensor] t=24.2 h=61.7 tank=0% raw=0
+[62304] [Sensor] t=24.2 h=61.6 tank=0% raw=1
+[64304] [Sensor] t=24.1 h=61.6 tank=0% raw=0
+[65268] [MQTT] Wi-Fi attempt failed (status 1)
+[66304] [Sensor] t=24.1 h=61.6 tank=0% raw=0
+[68304] [Sensor] t=24.1 h=61.6 tank=0% raw=0
+[68304] [AI] need_mist conf=1.00 time=133 us (h=61.6 slope=-1.60/min mist=0.00 dh=0.0)
+[70304] [Sensor] t=24.1 h=61.6 tank=0% raw=0
+[72304] [Sensor] t=24.1 h=61.6 tank=0% raw=0
+[74304] [Sensor] t=24.2 h=61.6 tank=0% raw=0
+[76304] [Sensor] t=24.1 h=61.5 tank=0% raw=1
+[78304] [Sensor] t=24.1 h=61.4 tank=0% ra[78304] [AI] need_mist conf=1.00 time=132 us (h=61.4 slope=-1.16/min mist=0.00 dh=0.0)
+[80304] [Sensor] t=24.1 h=61.4 tank=0% raw=7
+[82304] [Sensor] t=24.1 h=61.4 tank=0% raw=6
+[84304] [Sensor] t=24.1 h=61.4 tank=0% raw=0
+[86304] [Sensor] t=24.1 h=61.4 tank=0% raw=0
+[88304] [Sensor] t=24.2 h=61.3 tank=0% raw=2
+[88304] [AI] need_mist conf=1.00 time=133 us (h=61.3 slope=-1.16/min mist=0.00 dh=0.0)
+[90304] [Sensor] t=24.1 h=61.3 tank=0% raw=0
+[91272] [MQTT] Wi-Fi attempt failed (status 1)
+[92304] [Sensor] t=24.1 h=61.3 tank=0% raw=0
+[94304] [Sensor] t=24.1 h=61.3 tank=0% raw=0
+[96304] [Sensor] t=24.1 h=61.7 tank=0% raw=0
+[98304] [Sensor] t=24.2 h=61.8 tank=0% raw=0
+[98304] [AI] need_mist conf=1.00 time=132 us (h=61.8 slope=-1.06/min mist=0.00 dh=0.0)
+[100304] [Sensor] t=24.1 h=61.8 tank=0% raw=0
+[102304] [Sensor] t=24.1 h=61.7 tank=0% raw=0
+[104304] [Sensor] t=24.2 h=61.7 tank=0% raw=0
+[106304] [Sensor] t=24.1 h=61.7 tank=0% raw=0
+[108304] [Sensor] t=24.1 h=61.6 tank=0% raw=0
+[108304] [AI] need_mist conf=1.00 time=134 us (h=61.6 slope=-0.36/min mist=0.00 dh=0.0)
+[110304] [Sensor] t=24.1 h=61.6 tank=0% raw=0
+[112304] [Sensor] t=24.1 h=61.5 tank=0% raw=0
+[114304] [Sensor] t=24.1 h=61.5 tank=0% raw=0
+[116304] [Sensor] t=24.1 h=61.5 tank=0% raw=0
+[118304] [Sensor] t=24.1 h=61.6 tank=0% raw=0
+[118304] [AI] need_mist conf=1.00 time=128 us (h=61.6 slope=0.02/min mist=0.00 dh=0.0)
+[120304] [Sensor] t=24.1 h=61.5 tank=0% raw=0
+[122304] [Sensor] t=24.1 h=61.5 tank=0% raw=0
+[124304] [Sensor] t=24.1 h=61.5 tank=0% raw=6
+[126304] [Sensor] t=24.1 h=61.6 tank=0% raw=0
+[128304] [Sensor] t=24.1 h=61.7 tank=0% raw=0
+[128304] [AI] need_mist conf=1.00 time=132 us (h=61.7 slope=0.16/min mist=0.00 dh=0.0)
+[130304] [Sensor] t=24.1 h=61.7 tank=0% raw=0
+[131276] [MQTT] Wi-Fi attempt failed (status 1)
+[132304] [Sensor] t=24.1 h=61.7 tank=100% raw=2202
+[134304] [Sensor] t=24.1 h=61.7 tank=100% raw=2111
+[136304] [Sensor] t=24.1 h=61.6 tank=100% raw=2105
+[138304] [Sensor] t=24.2 h=61.5 tank=100% raw=2078
+[138304] [AI] need_mist conf=1.00 time=134 us (h=61.5 slope=0.24/min mist=0.00 dh=0.0)
+[140304] [Sensor] t=24.1 h=61.3 tank=100% raw=2056
+[142303] [Control] FAULT -> IDLE (fault cleared) mode=AUTO mist=0 fan=0
+[142304] [Control] IDLE -> MISTING (too dry) mode=AUTO mist=1 fan=0
+[142304] [Sensor] t=24.1 h=61.3 tank=100% raw=2046
+[144304] [Sensor] t=24.1 h=61.2 tank=100% raw=2040
+[146304] [Sensor] t=24.1 h=61.2 tank=100% raw=2046
+[148304] [Sensor] t=24.1 h=61.2 tank=100% raw=2032
+[148304] [AI] need_mist conf=1.00 time=129 us (h=61.2 slope=-0.21/min mist=0.10 dh=-0.0)
+[150304] [Sensor] t=24.2 h=61.2 tank=100% raw=2030
+[152304] [Sensor] t=24.1 h=61.3 tank=100% raw=2017
+[154304] [Sensor] t=24.1 h=61.2 tank=100% raw=2025
+[156304] [Sensor] t=24.1 h=61.2 tank=100% raw=2013
+[158304] [Sensor] t=24.1 h=61.3 tank=100% raw=2004
+[158304] [AI] need_mist conf=1.00 time=134 us (h=61.3 slope=-0.53/min mist=0.27 dh=0.1)
+[160304] [Sensor] t=24.2 h=61.3 tank=100% raw=2009
+[162304] [Sensor] t=24.1 h=61.3 tank=100% raw=1991
+[164304] [Sensor] t=24.2 h=61.3 tank=100% raw=1964
+[166304] [Sensor] t=24.1 h=61.3 tank=100% raw=1972
+[168304] [Sensor] t=24.1 h=61.4 tank=100% raw=1987
+[168304] [AI] tank_empty conf=0.54 time=133 us (h=61.4 slope=-0.39/min mist=0.43 dh=0.2)
+[170304] [Sensor] t=24.1 h=61.4 tank=100% raw=2038
+[171280] [MQTT] Wi-Fi attempt failed (status 1)
+[172304] [Sensor] t=24.2 h=61.3 tank=100% raw=2015
+[174304] [Sensor] t=24.2 h=61.4 tank=100% raw=2011
+[176304] [Sensor] t=24.2 h=61.4 tank=100% raw=2008
+[178304] [Sensor] t=24.2 h=61.3 tank=100% raw=1996
+[178304] [AI] tank_empty conf=0.62 time=134 us (h=61.3 slope=-0.31/min mist=0.60 dh=0.1)
+[180304] [Sensor] t=24.1 h=61.3 tank=100% raw=2002
+[182304] [Sensor] t=24.1 h=61.4 tank=100% raw=1998
+[184304] [Sensor] t=24.1 h=61.3 tank=100% raw=1995
+[186304] [Sensor] t=24.1 h=61.3 tank=100% raw=2013
+[188304] [Sensor] t=24.1 h=61.3 tank=100% raw=2030
+[188304] [AI] tank_empty conf=0.67 time=132 us (h=61.3 slope=-0.17/min mist=0.77 dh=0.1)
+[190304] [Sensor] t=24.2 h=61.3 tank=100% raw=2145
+[192304] [Sensor] t=24.2 h=61.4 tank=100% raw=1982
+[194304] [Sensor] t=24.2 h=61.3 tank=100% raw=2100
+[196304] [Sensor] t=24.1 h=61.3 tank=100% raw=1997
+[198304] [Sensor] t=24.1 h=61.3 tank=100% raw=1959
+[198304] [AI] tank_empty conf=0.75 time=136 us (h=61.3 slope=0.12/min mist=0.93 dh=0.1)
+[200304] [Sensor] t=24.1 h=61.3 tank=100% raw=2018
+[202304] [Control] MISTING -> IDLE (60 s limit) mode=AUTO mist=0 fan=0
+[202304] [Sensor] t=24.2 h=61.4 tank=99% raw=1944
+[204304] [Sensor] t=24.1 h=61.4 tank=99% raw=1947
+[206304] [Sensor] t=24.2 h=61.4 tank=100% raw=2004
+[208304] [Sensor] t=24.1 h=61.4 tank=99% raw=1931
+[208304] [AI] tank_empty conf=0.88 time=130 us (h=61.4 slope=0.09/min mist=0.90 dh=0.0)
+[210304] [Sensor] t=24.2 h=61.3 tank=100% raw=1973
+[211284] [MQTT] Wi-Fi attempt failed (status 1)
+[212304] [Sensor] t=24.2 h=61.2 tank=99% raw=1945
+[214304] [Sensor] t=24.1 h=61.2 tank=100% raw=2026
+[216304] [Sensor] t=24.2 h=61.3 tank=99% raw=1948
+[218304] [Sensor] t=24.2 h=61.2 tank=96% raw=1886
+[218304] [AI] tank_empty conf=0.82 time=131 us (h=61.2 slope=-0.07/min mist=0.73 dh=0.0)
+[220304] [Sensor] t=24.2 h=61.3 tank=17% raw=386
+[222304] [Sensor] t=24.1 h=61.3 tank=19% raw=423
+[224304] [Sensor] t=24.2 h=61.2 tank=21% raw=456
+[226304] [Sensor] t=24.2 h=61.3 tank=21% raw=467
+[228304] [Sensor] t=24.2 h=61.3 tank=22% raw=479
+[228304] [AI] tank_empty conf=0.87 time=132 us (h=61.3 slope=-0.10/min mist=0.57 dh=0.0)
+[230304] [Sensor] t=24.1 h=61.3 tank=23% raw=497
