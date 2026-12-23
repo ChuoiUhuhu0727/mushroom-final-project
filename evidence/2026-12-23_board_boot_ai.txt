@@ -1,0 +1,55 @@
+# REAL board log from start-up, YoloUNO + DHT20 + LCD, 2026-12-23 13:00:59. No Wi-Fi, tank sensor, relay, fan.
+[1374] [Display] LCD found at 0x21
+[2299] [Sensor] t=25.0 h=59.3 tank=0% raw=67
+[4299] [Sensor] t=25.0 h=59.3 tank=0% raw=70
+[6299] [Sensor] t=25.0 h=59.4 tank=0% raw=65
+[8299] [Sensor] t=25.0 h=59.7 tank=0% raw=68
+[10247] [MQTT] Wi-Fi attempt failed (status 1)
+[10299] [Sensor] t=25.0 h=59.6 tank=0% raw=72
+[12299] [Sensor] t=25.0 h=59.4 tank=0% raw=59
+[14299] [Sensor] t=25.0 h=59.3 tank=0% raw=69
+[16299] [Sensor] t=25.0 h=59.2 tank=0% raw=61
+[18299] [Sensor] t=25.0 h=59.1 tank=0% raw=60
+[20299] [Sensor] t=25.0 h=60.1 tank=0% raw=69
+[21251] [MQTT] Wi-Fi attempt failed (status 1)
+[22299] [Sensor] t=25.0 h=60.9 tank=0% raw=58
+[24299] [Sensor] t=25.0 h=61.4 tank=0% raw=63
+[26299] [Sensor] t=24.9 h=62.0 tank=0% raw=63
+[28299] [Sensor] t=25.0 h=61.8 tank=0% raw=64
+[30299] [Sensor] t=25.0 h=61.3 tank=0% raw=64
+[32299] [Sensor] t=25.0 h=63.5 tank=0% raw=60
+[33255] [MQTT] Wi-Fi attempt failed (status 1)
+[34299] [Sensor] t=25.0 h=63.3 tank=0% raw=62
+[36299] [Sensor] t=25.0 h=64.0 tank=0% raw=63
+[38299] [Sensor] t=25.0 h=64.3 tank=0% raw=56
+[40299] [Sensor] t=25.0 h=63.6 tank=0% raw=69
+[42299] [Sensor] t=25.0 h=62.8 tank=0% raw=59
+[44299] [Sensor] t=25.0 h=62.1 tank=0% raw=63
+[46299] [Sensor] t=25.0 h=61.7 tank=0% raw=65
+[47259] [MQTT] Wi-Fi attempt failed (status 1)
+[48299] [Sensor] t=25.0 h=61.7 tank=0% raw=58
+[50299] [Sensor] t=24.9 h=61.6 tank=0% raw=67
+[52299] [Sensor] t=24.9 h=61.6 tank=0% raw=58
+[54299] [Sensor] t=24.9 h=61.6 tank=0% raw=64
+[56299] [Sensor] t=24.9 h=61.4 tank=0% raw=60
+[58299] [Sensor] t=24.9 h=61.3 tank=0% raw=61
+[58299] [AI] need_mist conf=1.00 time=179 us (h=61.3 slope=3.72/min mist=0.00 dh=0.0)
+[60299] [Sensor] t=24.9 h=61.1 tank=0% raw=60
+[62299] [Sensor] t=24.9 h=60.9 tank=0% raw=58
+[64299] [Sensor] t=24.9 h=61.2 tank=0% raw=61
+[65263] [MQTT] Wi-Fi attempt failed (status 1)
+[66299] [Sensor] t=24.9 h=62.0 tank=0% raw=57
+[68299] [Sensor] t=24.9 h=621 tank=0% raw=69
+[68299] [AI] need_mist conf=1.00 time=127 us (h=62.1 slope=1.87/min mist=0.00 dh=0.0)
+[70299] [Sensor] t=24.9 h=61.7 tank=0% raw=57
+[72299] [Sensor] t=24.9 h=61.2 tank=0% raw=63
+[74299] [Sensor] t=24.9 h=60.8 tank=0% raw=61
+[76299] [Sensor] t=24.9 h=60.6 tank=0% raw=58
+[78299] [Sensor] t=24.9 h=60.4 tank=0% raw=67
+[78299] [AI] need_mist conf=1.00 time=125 us (h=60.4 slope=-1.25/min mist=0.00 dh=0.0)
+[80299] [Sensor] t=24.9 h=60.2 tank=0% raw=58
+[82299] [Sensor] t=24.9 h=60.1 tank=0% raw=62
+[84299] [Sensor] t=24.9 h=60.1 tank=0% raw=61
+[86299] [Sensor] t=24.9 h=60.0 tank=0% raw=58
+[88299] [Sensor] t=24.9 h=60.2 tank=0% raw=67
+[88299] [AI] need_mist conf=1.00 time=128 us (h=60.2 slope=-3.35/min mist=0.00 dh=0.0)

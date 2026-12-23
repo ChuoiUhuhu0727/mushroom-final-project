@@ -6,6 +6,7 @@
 QueueHandle_t eventQueue, aiQueue;
 SemaphoreHandle_t displaySem, stateMutex, i2cMutex;
 SystemState systemState;
+static SemaphoreHandle_t logMutex;
 TaskHandle_t hControl, hSensor, hAi, hMqtt, hDisplay;
 
 void logLine(const char* task, const char* fmt, ...) {
@@ -15,7 +16,10 @@ void logLine(const char* task, const char* fmt, ...) {
   vsnprintf(text, sizeof text, fmt, args);
   va_end(args);
   snprintf(line, sizeof line, "[%lu] [%s] %s\n", (unsigned long)millis(), task, text);
-  Serial.print(line);                    // one call, so lines of two tasks do not mix
+  // With a 0 ms timeout, Serial drops a line when another task is printing at the same
+  // moment. Waiting here for our turn keeps every line; the wait is well under 1 ms.
+  Lock l(logMutex);
+  Serial.print(line);
 }
 
 void sendEvent(const Event& e) {
@@ -35,6 +39,8 @@ void setup() {
   pinMode(PIN_MIST, OUTPUT);
   digitalWrite(PIN_MIST, MIST_ACTIVE_HIGH ? LOW : HIGH);
 
+  logMutex = xSemaphoreCreateMutex();
+  if (!logMutex) ESP.restart();
   Serial.setTxBufferSize(2048);
   Serial.begin(115200);
   Serial.setTxTimeoutMs(0);              // do not wait when no serial monitor is open

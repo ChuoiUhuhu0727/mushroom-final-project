@@ -7,3 +7,4 @@
 | 23/12/2026 | Giang | Code bản đầu: `esp32/`, `pi/`, `ai/`, `tools/`, README | Claude viết toàn bộ code, test và chạy thử bằng dữ liệu giả lập | Yêu cầu viết code. Chưa đọc hiểu và chỉnh, cần người phụ trách từng phần làm |
 | 23/12/2026 | Giang | Sửa theo linh kiện thật: relay, máy phun USB, quạt qua L298N, cảm biến nước WS-V1, nút nhấn | Claude sửa firmware, viết `docs/DAU_DAY.md`, build và chạy test | Chọn và cung cấp danh sách linh kiện |
 | 23/12/2026 | Giang | Dạy lại AI theo ba tình huống trong file ý tưởng (phun mà không ẩm, tụt nhanh, ẩm cao kéo dài) | Claude sửa mô phỏng, train lại, viết bài test tình huống | Viết file ý tưởng, yêu cầu đối chiếu và duyệt cách sửa |
+| 23/12/2026 | Giang | Nạp firmware lên YoloUNO, thử DHT20 và LCD | Claude nạp code, đọc log, sửa lỗi mất dòng log | Cắm board, DHT20 và LCD |

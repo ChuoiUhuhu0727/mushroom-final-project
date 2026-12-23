@@ -23,7 +23,8 @@ void aiTask(void*) {
       count--;
     }
     window[count++] = s;
-    if (count < AI_WINDOW || now - lastRun < AI_MS) continue;    // under 60 s: stay "normal"
+    // Samples come every 2 s with about 1 ms of jitter; the 1 s margin keeps the 10 s period.
+    if (count < AI_WINDOW || now - lastRun < AI_MS - SENSOR_MS / 2) continue;  // under 60 s: stay "normal"
     lastRun = now;
 
     float x[N_IN], prob[N_OUT];
