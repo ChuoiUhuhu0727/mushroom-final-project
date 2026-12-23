@@ -2,11 +2,24 @@
 #include <ArduinoJson.h>
 #include <PubSubClient.h>
 #include <WiFi.h>
+#include <atomic>
 #include "app.h"
 #include "secrets.h"
 
 static WiFiClient net;
 static PubSubClient mqtt(net);
+
+// Written by the Wi-Fi event task, read by the MQTT task. WiFi.status() cannot be used:
+// in Arduino core 2.0.17 it stays "connected" after a disconnect with reason AUTH_EXPIRE.
+static std::atomic<bool> linkUp{false}, refused{false};
+
+static void startWifi() {
+  WiFi.disconnect(true);                   // radio off: every attempt starts clean
+  WiFi.mode(WIFI_STA);
+  WiFi.setSleep(false);
+  refused = false;                         // after disconnect(): its own event does not count
+  WiFi.begin(WIFI_SSID, WIFI_PASSWORD);
+}
 
 // Waiting time between attempts: 1, 2, 4, ... 30 s
 struct Backoff {
@@ -86,7 +99,14 @@ static void sendStatus(uint32_t reconnects) {
 void mqttTask(void*) {
   WiFi.persistent(false);
   WiFi.setAutoReconnect(false);            // this task decides when to retry
-  WiFi.mode(WIFI_STA);
+  // Both run in the Wi-Fi event task, so they only set the flag and log
+  WiFi.onEvent([](WiFiEvent_t, WiFiEventInfo_t) { linkUp = true; }, ARDUINO_EVENT_WIFI_STA_GOT_IP);
+  WiFi.onEvent([](WiFiEvent_t, WiFiEventInfo_t info) {
+    linkUp = false;
+    refused = true;
+    int r = info.wifi_sta_disconnected.reason;
+    logLine("WiFi", "disconnected, reason %d %s", r, WiFi.disconnectReasonName((wifi_err_reason_t)r));
+  }, ARDUINO_EVENT_WIFI_STA_DISCONNECTED);
   mqtt.setServer(MQTT_HOST, MQTT_PORT);
   mqtt.setCallback(onCommand);
   mqtt.setBufferSize(512);
@@ -94,25 +114,26 @@ void mqttTask(void*) {
 
   Backoff wifiTry, mqttTry;
   bool wifiWas = false, mqttWas = false, connecting = false;
+  int mqttFails = 0;
   uint32_t connectStart = 0, lastTelemetry = 0, lastStatus = 0, connections = 0;
 
   for (;;) {
     uint32_t now = millis();
-    bool wifi = WiFi.status() == WL_CONNECTED;
+    bool wifi = linkUp;
     if (wifi && !wifiWas) {
       logLine("MQTT", "Wi-Fi connected, IP %s", WiFi.localIP().toString().c_str());
       wifiTry.ok(); mqttTry.ok();
       connecting = false;
     } else if (!wifi) {
       if (wifiWas) logLine("MQTT", "Wi-Fi lost, control keeps running");
-      if (connecting && now - connectStart > 10000) {     // one attempt gets 10 s
+      // one attempt gets 10 s, but ends early when the access point refuses it
+      if (connecting && (now - connectStart > 10000 || (refused && now - connectStart > 1500))) {
         connecting = false;
         wifiTry.failed(now);
-        logLine("MQTT", "Wi-Fi attempt failed (status %d)", (int)WiFi.status());
+        logLine("MQTT", "Wi-Fi attempt failed, next in %lu s", (unsigned long)(wifiTry.next - now) / 1000);
       }
       if (!connecting && wifiTry.ready(now)) {
-        WiFi.disconnect();
-        WiFi.begin(WIFI_SSID, WIFI_PASSWORD);
+        startWifi();
         connecting = true;
         connectStart = now;
       }
@@ -123,12 +144,19 @@ void mqttTask(void*) {
       if (mqtt.connect("yolouno-mushroom", nullptr, nullptr, "greenhouse/status", 0, true, "{\"online\":false}")) {
         mqtt.subscribe("greenhouse/cmd");
         mqttTry.ok();
+        mqttFails = 0;
         connections++;
         lastStatus = now - STATUS_MS;                      // send a status right away
         logLine("MQTT", "broker connected (#%lu)", (unsigned long)connections);
       } else {
         mqttTry.failed(millis());
         logLine("MQTT", "broker %s not reachable (rc %d)", MQTT_HOST, mqtt.state());
+        // The access point can forget us while our Wi-Fi still says "connected".
+        if (++mqttFails >= 3) {
+          mqttFails = 0;
+          logLine("MQTT", "3 failures in a row, joining the Wi-Fi again");
+          linkUp = false;
+        }
       }
     }
 

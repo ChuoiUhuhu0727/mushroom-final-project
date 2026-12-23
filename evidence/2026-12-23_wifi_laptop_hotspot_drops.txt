@@ -1,0 +1,31 @@
+# REAL board, FAILED network test: the laptop hotspot keeps dropping the board, 2026-12-23 14:31:37
+# Shows that sensor readings keep their 2 s period while the network is down.
+[1322] [WiFi] disconnected, reason 2 AUTH_EXPIRE
+[1367] [WiFi] disconnected, reason 2 AUTH_EXPIRE
+[1381] [Display] LCD found at 0x21
+[1754] [MQTT] Wi-Fi attempt failed, next in 1 s
+[2305] [Sensor] t=24.1 h=61.3 tank=0% raw=0
+[3762] [WiFi] disconnected, reason 2 AUTH_EXPIRE
+[4273] [MQTT] Wi-Fi attempt failed, next in 2 s
+[4305] [Sensor] t=24.1 h=61.2 tank=0% raw=0
+[6305] [Sensor] t=24.1 h=61.2 tank=0% raw=0
+[7306] [WiFi] disconnected, reason 2 AUTH_EXPIRE
+[7792] [MQTT] Wi-Fi attempt failed, next in 4 s
+[8305] [Sensor] t=24.1 h=61.2 tank=0% raw=0
+[10305] [Sensor] t=24.1 h=61.1 tank=0% raw=0
+[12305] [Sensor] t=24.1 h=61.0 tank=0% raw=0
+[13329] [WiFi] disconnected, reason 2 AUTH_EXPIRE
+[13361] [MQTT] Wi-Fi attempt failed, next in 8 s
+[14305] [Sensor] t=24.1 h=61.0 tank=0% raw=0
+[16305] [Sensor] t=24.1 h=61.0 tank=0% raw=0
+[18305] [Sensor] t=24.1 h=61.1 tank=0% raw=9
+[20305] [Sensor] t=24.1 h=61.1 tank=0% raw=0
+[22305] [Sensor] t=24.1 h=61.1 tank=0% raw=0
+[22329] [WiFi] disconnected, reason 2 AUTH_EXPIRE
+[22880] [MQTT] Wi-Fi attempt failed, next in 16 s
+[24305] [Sensor] t=24.1 h=61.1 tank=0% raw=0
+[26305] [Sensor] t=24.1 h=61.1 tank=0% raw=3
+[28305] [Sensor] t=24.1 h=61.1 tank=0% raw=0
+[30305] [Sensor] t=24.1 h=61.1 tank=0% raw=0
+[32305] [Sensor] t=24.1 h=61.1 tank=0% raw=0
+[34305] [Sensor] t=24.1 h=61.1 tank=0% raw=3
