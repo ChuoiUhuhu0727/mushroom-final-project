@@ -20,9 +20,10 @@ constexpr uint8_t PIN_PIXEL = 45;
 constexpr uint8_t LCD_ADDRESSES[] = {0x21, 0x27, 0x3F};
 
 // ---- WS-V1 calibration (raw 0..4095, sensor powered from 3.3 V) ----
-// TODO: STARTING VALUES, NOT MEASURED. Read "raw" in the serial log with the sensor
-// dry, then with the water at the full mark, and write both numbers here.
-constexpr int TANK_RAW_EMPTY = 300, TANK_RAW_FULL = 1800;
+// Measured on our sensor on 2026-12-23 (evidence/2026-12-23_tank_calibration.txt):
+// dry 0, tip about 0.5 cm in water 58, metal traces under water 1978.
+// With these values the 10 % stop level is raw 240, a little above the 0.5 cm mark.
+constexpr int TANK_RAW_EMPTY = 50, TANK_RAW_FULL = 1950;
 
 // ---- fan 3010 5 V behind the L298N ----
 // The L298N loses more than 1 V, so the 5 V fan cannot start at a low duty cycle.

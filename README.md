@@ -34,7 +34,7 @@ Unplug the power first; all GPIO are 3.3 V.
 | Raspberry Pi 4 | Wi-Fi | MQTT broker, database, dashboard |
 
 1. Copy `esp32/include/secrets.h.example` to `secrets.h`; fill in the 2.4 GHz Wi-Fi and the broker IP.
-2. Calibrate the water sensor: read `raw` in the serial log, dry and full, and put the two
+2. `config.h` holds the calibration of our own water sensor. For another sensor: read `raw` in the serial log, dry and full, and put the two
    numbers in `TANK_RAW_EMPTY` and `TANK_RAW_FULL` in `include/config.h`.
 3. Build, upload, and watch the log:
 

@@ -1,0 +1,130 @@
+# REAL board, WS-V1 water sensor calibration. DRY, 2026-12-23 13:03:45
+[8308] [Sensor] t=24.7 h=59.4 tank=0% raw=0
+[10256] [MQTT] Wi-Fi attempt failed (status 1)
+[10308] [Sensor] t=24.7 h=59.4 tank=0% raw=2
+[12308] [Sensor] t=24.7 h=59.4 tank=0% raw=0
+[14308] [Sensor] t=24.7 h=59.4 tank=0% raw=2
+[16308] [Sensor] t=24.7 h=59.4 tank=0% raw=0
+[18308] [Sensor] t=24.7 h=59.4 tank=0% raw=0
+[20308] [Sensor] t=24.7 h=59.3 tank=0% raw=0
+[21260] [MQTT] Wi-Fi attempt failed (status 1)
+[22308] [Sensor] t=24.7 h=59.4 tank=0% raw=0
+[24308] [Sensor] t=24.7 h=59.4 tank=0% raw=0
+[26308] [Sensor] t=24.7 h=59.3 tank=0% raw=0
+[28308] [Sensor] t=24.7 h=59.3 tank=0% raw=0
+[30308] [Sensor] t=24.7 h=59.4 tank=0% raw=0
+[32308] [Sensor] t=24.7 h=59.5 tank=0% raw=0
+[33264] [MQTT] Wi-Fi attempt failed (status 1)
+[34308] [Sensor] t=24.6 h=59.4 tank=0% raw=0
+[36308] [Sensor] t=24.6 h=59.5 tank=0% raw=0
+# FULL (metal traces under water), 2026-12-23 13:16:11
+ time=122 us (h=60.4 slope=-0.45/min mist=0.00 dh=0.0)
+[580308] [Sensor] t=24.1 h=60.4 tank=0% raw=0
+[582308] [Sensor] t=24.1 h=60.4 tank=0% raw=0
+[584308] [Sensor] t=24.1 h=60.4 tank=0% raw=0
+[586308] [Sensor] t=24.1 h=60.4 tank=0% raw=0
+[588308] [Sensor] t=24.1 h=60.4 tank=0% raw=0
+[588308] [AI] need_mist conf=1.00 time=123 us (h=60.4 slope=-0.24/min mist=0.00 dh=0.0)
+[590308] [Sensor] t=24.1 h=60.3 tank=0% raw=0
+[592308] [Sensor] t=24.1 h=60.3 tank=0% raw=0
+[594308] [Sensor] t=24.1 h=60.3 tank=0% raw=0
+[596308] [Sensor] t=24.1 h=60.4 tank=0% raw=0
+[598308] [Sensor] t=24.1 h=60.4 tank=0% raw=0
+[598308] [AI] need_mist conf=1.00 time=121 us (h=60.4 slope=-0.14/min mist=0.00 dh=0.0)
+[600308] [Sensor] t=24.1 h=60.4 tank=0% raw=0
+[602308] [Sensor] t=24.1 h=60.3 tank=0% raw=0
+[604308] [Sensor] t=24.1 h=60.4 tank=0% raw=0
+[606308] [Sensor] t=24.1 h=60.4 tank=0% raw=0
+[608308] [Sensor] t=24.1 h=60.4 tank=0% raw=0
+[608308] [AI] need_mist conf=1.00 time=136 us (h=60.4 slope=-0.09/min mist=0.00 dh=0.0)
+[610308] [Sensor] t=24.1 h=60.4 tank=0% raw=0
+[611328] [MQTT] Wi-Fi attempt failed (status 1)
+[612308] [Sensor] t=24.1 h=60.6 tank=0% raw=0
+[614308] [Sensor] t=24.1 h=60.8 tank=0% raw=0
+[616308] [Sensor] t=24.1 h=60.9 tank=0% raw=0
+[618308] [Sensor] t=24.1 h=60.9 tank=0% raw=0
+[618308] [AI] need_mist conf=1.00 time=123 us (h=60.9 slope=0.26/min mist=0.00 dh=0.0)
+[620308] [Sensor] t=24.1 h=61.2 tank=0% raw=0
+[622308] [Sensor] t=24.1 h=61.5 tank=0% raw=0
+[624308] [Sensor] t=24.1 h=61.7 tank=0% raw=0
+[626308] [Sensor] t=24.1 h=61.8 tank=0% raw=25
+[628308] [Sensor] t=24.1 h=61.9 tank=0% raw=0
+[628308] [AI] need_mist conf=1.00 time=127 us (h=61.9 slope=1.24/min mist=0.00 dh=0.0)
+[630308] [Sensor] t=24.1 h=61.7 tank=0% raw=0
+[632308] [Sensor] t=24.1 h=61.4 tank=0% raw=0
+[634308] [Sensor] t=24.1 h=61.2 tank=0% raw=0
+[636308] [Sensor] t=24.1 h=61.0 tank=100% raw=2098
+[638308] [Sensor] t=24.1 h=60.9 tank=100% raw=2065
+[638308] [AI] need_mist conf=1.00 time=127 us (h=60.9 slope=1.46/min mist=0.00 dh=0.0)
+[640308] [Sensor] t=24.1 h=60.8 tank=100% raw=2010
+[642308] [Sensor] t=24.1 h=60.8 tank=100% raw=1986
+[644308] [Sensor] t=24.1 h=60.9 tank=100% raw=1973
+[646308] [Control] FAULT -> IDLE (fault cleared) mode=AUTO mist=0 fan=0
+[646308] [Control] IDLE -> MISTING (too dry) mode=AUTO mist=1 fan=0
+[646309] [Sensor] t=24.1 h=60.7 tank=100% raw=1979
+[648308] [Sensor] t=24.1 h=60.6 tank=100% raw=1978
+[648308] [AI] need_mist conf=1.00 time=132 us (h=60.6 slope=0.95/min mist=0.03 dh=0.0)
+[650308] [Sensor] t=24.1 h=60.6 tank=100% raw=1978
+[651332] [MQTT] Wi-Fi attempt failed (status 1)
+[652308] [Sensor] t=24.1 h=60.6 tank=100% raw=1978
+[654308] [Sensor] t=24.1 h=60.6 tank=100% raw=1977
+[656308] [Sensor] t=24.1 h=60.7 tank=100% raw=1978
+[658308] [Sensor] t=24.1 h=60.7 tank=100% raw=1980
+[658308] [AI] need_mist conf=1.00 time=125 us (h=60.7 slope=0.21/min mist=0.20 dh=0.1)
+[660308] [Sensor] t=24.1 h=60.6 tank=100% raw=1975
+[662308] [Sensor] t=24.1 h=60.6 tank=100% raw=1989
+[664308] [Sensor] t=24.1 h=60.6 tank=100% raw=1999
+[666308] [Sensor] t=24.1 h=60.5 tank=100% raw=2018
+[668308] [Sensor] t=24.1 h=60.5 tank=100% raw=1979
+[668308] [AI] tank_empty conf=0.66 time=128 us (h=60.5 slope=-0.71/min mist=0.37 dh=-0.1)
+# LOW (about 0.5 cm in water), 2026-12-23 13:19:20. The first lines were buffered before the reading started.
+ dh=0.0)
+[750308] [Sensor] t=24.1 h=60.2 tank=27% raw=708
+[752308] [Sensor] t=24.1 h=60.2 tank=23% raw=648
+[754308] [Sensor] t=24.1 h=60.2 tank=22% raw=633
+[756308] [Sensor] t=24.1 h=60.3 tank=23% raw=651
+[758308] [Sensor] t=24.1 h=60.3 tank=23% raw=655
+[758308] [AI] need_mist conf=1.00 time=126 us (h=60.3 slope=-0.12/min mist=0.00 dh=0.0)
+[760308] [Sensor] t=24.1 h=60.3 tank=23% raw=657
+[762308] [Sensor] t=24.1 h=60.2 tank=0% raw=27
+[764308] [Sensor] t=24.1 h=60.2 tank=0% raw=4
+[766308] [Sensor] t=24.1 h=60.2 tank=0% raw=0
+[768308] [Sensor] t=24.1 h=60.2 tank=0% raw=0
+[768308] [AI] need_mist conf=1.00 time=131 us (h=60.2 slope=-0.16/min mist=0.00 dh=0.0)
+[770308] [Sensor] t=24.1 h=60.7 tank=0% raw=0
+[771344] [MQTT] Wi-Fi attempt failed (status 1)
+[772308] [Sensor] t=24.1 h=61.3 tank=0% raw=0
+[774308] [Sensor] t=24.1 h=61.3 tank=0% raw=0
+[776308] [Sensor] t=24.1 h=61.4 tank=0% raw=0
+[778308] [Sensor] t=24.1 h=61.3 tank=0% raw=0
+[778308] [AI] need_mist conf=1.00 time=126 us (h=61.3 slope=0.66/min mist=0.00 dh=0.0)
+[780308] [Sensor] t=24.1 h=61.2 tank=0% raw=0
+[782308] [Sensor] t=24.1 h=61.0 tank=0% raw=0
+[784308] [Sensor] t=24.1 h=60.9 tank=0% raw=0
+[786308] [Sensor] t=24.1 h=60.9 tank=0% raw=55
+[788308] [Sensor] t=24.1 h=60.9 tank=0% raw=53
+[788308] [AI] need_mist conf=1.00 time=122 us (h=60.9 slope=1.03/min mist=0.00 dh=0.0)
+[790308] [Sensor] t=24.1 h=60.7 tank=0% raw=53
+[792308] [Sensor] t=24.1 h=60.7 tank=0% raw=52
+[794308] [Sensor] t=24.1 h=60.7 tank=0% raw=52
+[796308] [Sensor] t=24.1 h=60.6 tank=0% raw=52
+[798308] [Sensor] t=24.1 h=60.6 tank=0% raw=53
+[798308] [AI] need_mist conf=1.00 time=120 us (h=60.6 slope=0.95/min mist=0.00 dh=0.0)
+[800308] [Sensor] t=24.1 h=60.6 tank=0% raw=53
+[802308] [Sensor] t=24.1 h=60.5 tank=0% raw=54
+[804308] [Sensor] t=24.1 h=60.5 tank=0% raw=59
+[806308] [Sensor] t=24.1 h=60.5 tank=0% raw=57
+[808308] [Sensor] t=24.1 h=60.5 [808308] [AI] need_mist conf=1.00 time=129 us (h=60.5 slope=0.42/min mist=0.00 dh=0.0)
+[810308] [Sensor] t=24.1 h=60.4 tank=0% raw=56
+[811348] [MQTT] Wi-Fi attempt failed (status 1)
+[812308] [Sensor] t=24.1 h=60.4 tank=0% raw=60
+[814308] [Sensor] t=24.1 h=60.4 tank=0% raw=62
+[816308] [Sensor] t=24.1 h=60.3 tank=0% raw=68
+[818308] [Sensor] t=24.1 h=60.3 tank=0% raw=74
+[818308] [AI] need_mist conf=1.00 time=118 us (h=60.3 slope=-0.26/min mist=0.00 dh=0.0)
+[820308] [Sensor] t=24.1 h=60.3 tank=0% raw=61
+[822308] [Sensor] t=24.1 h=60.3 tank=0% raw=63
+[824308] [Sensor] t=24.1 h=60.3 tank=0% raw=55
+[826308] [Sensor] t=24.1 h=60.3 tank=0% raw=55
+[828308] [Sensor] t=24.1 h=60.3 tank=0% raw=54
+[828308] [AI] need_mist conf=1.00 time=123 us (h=60.3 slope=-1.08/min mist=0.00 dh=0.0)
