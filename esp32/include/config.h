@@ -28,7 +28,7 @@ constexpr int TANK_RAW_EMPTY = 50, TANK_RAW_FULL = 1950;
 // The L298N loses more than 1 V, so the 5 V fan cannot start at a low duty cycle.
 // 1..100 % is therefore mapped to FAN_MIN_DUTY..100 %. Tune both on the real fan.
 constexpr uint32_t FAN_PWM_HZ = 500;
-constexpr int FAN_MIN_DUTY = 60;
+constexpr int FAN_MIN_DUTY = 65;               // measured 23/12/2026: our fan starts at 60 %, not below; 5 % margin
 
 // ---- state machine ----
 constexpr float H_MIST_ON = 80, H_MIST_OFF = 88, H_VENT_ON = 92, H_VENT_OFF = 88;

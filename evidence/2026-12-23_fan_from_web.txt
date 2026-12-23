@@ -1,0 +1,31 @@
+# REAL board, REAL Pi, REAL fan through the L298N, 2026-12-23 18:19:12
+# commands were sent through /api/cmd, the same call the dashboard uses
+# Giang watched the fan and confirmed that it turned. At the end the water reading fell below 10 % and the system stopped the fan by itself.
+18:19:12 greenhouse/cmd {"cmd": "mode", "val": "MANUAL"}
+18:19:13 greenhouse/telemetry {"seq":25,"up":52197,"t":23.3,"h":62.4,"tank":96,"state":"IDLE","mode":"MANUAL","mist":0,"fan":0,"ai":"normal","conf":0,"fault":""}
+18:19:15 greenhouse/cmd {"cmd": "mist", "val": 0}
+18:19:15 greenhouse/telemetry {"seq":26,"up":54199,"t":23.4,"h":62.4,"tank":93,"state":"IDLE","mode":"MANUAL","mist":0,"fan":0,"ai":"normal","conf":0,"fault":""}
+18:19:17 greenhouse/telemetry {"seq":27,"up":56200,"t":23.4,"h":62.4,"tank":93,"state":"IDLE","mode":"MANUAL","mist":0,"fan":0,"ai":"normal","conf":0,"fault":""}
+18:19:18 greenhouse/cmd {"cmd": "fan", "val": 100}
+18:19:19 greenhouse/telemetry {"seq":28,"up":58202,"t":23.4,"h":62.4,"tank":98,"state":"VENTING","mode":"MANUAL","mist":0,"fan":100,"ai":"normal","conf":0,"fault":""}
+18:19:21 greenhouse/telemetry {"seq":29,"up":60203,"t":23.4,"h":62.4,"tank":94,"state":"VENTING","mode":"MANUAL","mist":0,"fan":100,"ai":"tank_empty","conf":0.8,"fault":""}
+18:19:23 greenhouse/telemetry {"seq":30,"up":62208,"t":23.4,"h":62.4,"tank":96,"state":"VENTING","mode":"MANUAL","mist":0,"fan":100,"ai":"tank_empty","conf":0.8,"fault":""}
+18:19:25 greenhouse/telemetry {"seq":31,"up":64209,"t":23.4,"h":62.4,"tank":90,"state":"VENTING","mode":"MANUAL","mist":0,"fan":100,"ai":"tank_empty","conf":0.8,"fault":""}
+18:19:26 greenhouse/cmd {"cmd": "fan", "val": 50}
+18:19:27 greenhouse/telemetry {"seq":32,"up":66211,"t":23.3,"h":62.4,"tank":90,"state":"VENTING","mode":"MANUAL","mist":0,"fan":50,"ai":"tank_empty","conf":0.8,"fault":""}
+18:19:29 greenhouse/telemetry {"seq":33,"up":68212,"t":23.3,"h":62.4,"tank":89,"state":"VENTING","mode":"MANUAL","mist":0,"fan":50,"ai":"tank_empty","conf":0.8,"fault":""}
+18:19:31 greenhouse/telemetry {"seq":34,"up":70213,"t":23.4,"h":62.4,"tank":43,"state":"VENTING","mode":"MANUAL","mist":0,"fan":50,"ai":"tank_empty","conf":0.83,"fault":""}
+18:19:33 greenhouse/telemetry {"seq":35,"up":72217,"t":23.4,"h":62.4,"tank":32,"state":"VENTING","mode":"MANUAL","mist":0,"fan":50,"ai":"tank_empty","conf":0.83,"fault":""}
+18:19:34 greenhouse/cmd {"cmd": "fan", "val": 1}
+18:19:35 greenhouse/telemetry {"seq":36,"up":74219,"t":23.3,"h":62.4,"tank":31,"state":"VENTING","mode":"MANUAL","mist":0,"fan":1,"ai":"tank_empty","conf":0.83,"fault":""}
+18:19:37 greenhouse/telemetry {"seq":37,"up":76220,"t":23.3,"h":62.4,"tank":31,"state":"VENTING","mode":"MANUAL","mist":0,"fan":1,"ai":"tank_empty","conf":0.83,"fault":""}
+18:19:39 greenhouse/telemetry {"seq":38,"up":78221,"t":23.3,"h":62.4,"tank":31,"state":"VENTING","mode":"MANUAL","mist":0,"fan":1,"ai":"tank_empty","conf":0.83,"fault":""}
+18:19:41 greenhouse/telemetry {"seq":39,"up":80222,"t":23.3,"h":62.4,"tank":28,"state":"VENTING","mode":"MANUAL","mist":0,"fan":1,"ai":"tank_empty","conf":0.85,"fault":""}
+18:19:42 greenhouse/cmd {"cmd": "fan", "val": 0}
+18:19:43 greenhouse/telemetry {"seq":40,"up":82227,"t":23.3,"h":62.3,"tank":100,"state":"IDLE","mode":"MANUAL","mist":0,"fan":0,"ai":"tank_empty","conf":0.85,"fault":""}
+18:19:45 greenhouse/telemetry {"seq":41,"up":84228,"t":23.3,"h":62.4,"tank":83,"state":"IDLE","mode":"MANUAL","mist":0,"fan":0,"ai":"tank_empty","conf":0.85,"fault":""}
+18:19:47 greenhouse/telemetry {"seq":42,"up":86229,"t":23.3,"h":62.3,"tank":38,"state":"IDLE","mode":"MANUAL","mist":0,"fan":0,"ai":"tank_empty","conf":0.85,"fault":""}
+18:19:49 greenhouse/telemetry {"seq":43,"up":88230,"t":23.4,"h":62.3,"tank":35,"state":"IDLE","mode":"MANUAL","mist":0,"fan":0,"ai":"tank_empty","conf":0.85,"fault":""}
+18:19:50 greenhouse/cmd {"cmd": "fan", "val": 100}
+18:19:51 greenhouse/telemetry {"seq":44,"up":90232,"t":23.4,"h":62.3,"tank":34,"state":"VENTING","mode":"MANUAL","mist":0,"fan":100,"ai":"tank_empty","conf":0.82,"fault":""}
+18:19:53 greenhouse/telemetry {"seq":45,"up":92236,"t":23.3,"h":62.3,"tank":92,"state":"VENTING","mode":"MANUAL","mist":0,"fan":100,"ai":"tank_empty","conf":0.82,"fault":""}

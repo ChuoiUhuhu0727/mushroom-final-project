@@ -92,7 +92,7 @@ Dùng củ sạc riêng để máy phun không làm sụt điện của YoloUNO.
 - **Giữ jumper `ENA`.**
 - Bước này cấp điện cho YoloUNO bằng củ sạc 5V/2A, không dùng cổng USB laptop.
 
-L298N làm mất hơn 1V nên quạt 5V sẽ quay chậm hơn bình thường, và có thể không quay ở mức thấp. Nếu ở 100% mà quạt vẫn không quay thì báo lại để đổi cách cấp nguồn.
+L298N làm mất hơn 1V nên quạt 5V quay chậm hơn bình thường. Quạt của nhóm tự quay được từ mức 60% (đo 23/12/2026), nên `FAN_MIN_DUTY` trong `config.h` đặt là 65. Quạt khác thì phải đo lại.
 
 ## Bước 7. Lắp vào hộp
 DHT20 và đầu phun sương để chung trong một hộp nhỏ, cách nhau một đoạn để sương không bắn thẳng vào cảm biến. Quạt gắn ở lỗ trên thành hộp. Hộp quá hở thì độ ẩm không tăng, và AI sẽ báo bình cạn.

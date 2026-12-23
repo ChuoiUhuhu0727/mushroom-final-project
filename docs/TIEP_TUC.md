@@ -11,7 +11,8 @@ Cập nhật 23/12/2026. Xong phần nào thì sửa bảng dưới đây rồi 
 | AI trên ESP32 | Đã chạy trên board thật, nhưng mới train bằng dữ liệu **giả lập** |
 | Wi-Fi, MQTT hai chiều | Đã chạy giữa YoloUNO thật và **Raspberry Pi thật** |
 | Raspberry Pi: Mosquitto, database, trang web | Đã chạy, tự bật khi Pi có điện, board tự nối lại sau khi Pi khởi động lại |
-| Máy phun, quạt | Chưa nối |
+| Quạt qua L298N | Đã quay thật bằng lệnh từ web; đo được mức thấp nhất là 60% |
+| Máy phun | Chưa nối, đang thiếu cáp để cắt |
 | Dữ liệu thật, train lại AI, tổng duyệt, report, video | Chưa làm |
 
 Log từ board thật nằm trong `evidence/`.
@@ -21,7 +22,7 @@ Log từ board thật nằm trong `evidence/`.
 1. Mỗi lần đổi Wi-Fi, IP của Pi có thể đổi: xem IP mới, sửa `MQTT_HOST` rồi nạp lại board.
 2. Nối máy phun qua relay: [DAU_DAY.md](DAU_DAY.md) bước 5. Cần một sợi cáp USB-A sang USB-C để cắt sợi đỏ.
    Không cắt cặp dây đỏ đen từ bo xanh ra đầu phun.
-3. Nối quạt qua L298N: [DAU_DAY.md](DAU_DAY.md) bước 6. Chỉnh `FAN_MIN_DUTY` trong `config.h`, 60 đang là số tạm.
+3. Cố định cảm biến nước vào bình. Khi thử, số đo từng nhảy từ 100% xuống 31%, chưa rõ do cầm tay hay do dây lỏng.
 4. Lắp vào hộp, thu dữ liệu thật, train lại AI: README mục 4.
 5. Tổng duyệt demo đúng mạng và nguồn sẽ dùng trên lớp.
 
