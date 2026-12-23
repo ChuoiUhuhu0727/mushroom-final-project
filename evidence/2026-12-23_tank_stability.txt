@@ -1,0 +1,64 @@
+# REAL board, water sensor taped inside a cup and left alone, 2026-12-23 18:22:49
+ AI=5656 MQTT=5672 Display=1912
+[202305] [Sensor] t=23.3 h=62.3 tank=0% raw=0
+[204305] [Sensor] t=23.3 h=62.3 tank=0% raw=0
+[206305] [Sensor] t=23.3 h=62.3 tank=0% raw=0
+[208305] [Sensor] t=23.3 h=62.3 tank=0% raw=0
+[208305] [AI] need_mist conf=1.00 time=137 us (h=62.3 slope=0.01/min mist=0.00 dh=0.0)
+[210305] [Sensor] t=23.3 h=62.3 tank=0% raw=0
+[211998] [MQTT] stack free: Control=1848 Sensor=1588 AI=5656 MQTT=5672 Display=1912
+[212305] [Sensor] t=23.3 h=62.3 tank=0% raw=1
+[214305] [Sensor] t=23.3 h=62.3 tank=0% raw=0
+[216305] [Sensor] t=23.3 h=62.4 tank=0% raw=0
+[218305] [Sensor] t=23.3 h=62.4 tank=0% raw=0
+[218305] [AI] need_mist conf=1.00 time=134 us (h=62.4 slope=-0.06/min mist=0.00 dh=0.0)
+[220305] [Sensor] t=23.3 h=62.4 tank=0% raw=0
+[222006] [MQTT] stack free: Control=1848 Sensor=1588 AI=5656 MQTT=5672 Display=1912
+[268305] [Log] 33 lines skipped, nobody was reading
+[268305] [Sensor] t=23.2 h=62.4 tank=100% raw=2126
+[268305] [AI] need_mist conf=1.00 time=137 us (h=62.4 slope=0.07/min mist=0.07 dh=-0.0)
+[270305] [Sensor] t=23.2 h=62.4 tank=100% raw=2121
+[272050] [MQTT] stack free: Control=1848 Sensor=1588 AI=5656 MQTT=5672 Display=1912
+[272305] [Sensor] t=23.3 h=62.4 tank=100% raw=2118
+[274305] [Sensor] t=23.2 h=62.4 tank=100% raw=2109
+[276305] [Sensor] t=23.2 h=62.4 tank=100% raw=2104
+[278305] [Sensor] t=23.2 h=62.4 tank=100% raw=2104
+[278306] [AI] need_mist conf=1.00 time=135 us (h=62.4 slope=0.06/min mist=0.23 dh=-0.0)
+[280305] [Sensor] t=23.2 h=62.4 tank=100% raw=2098
+[282058] [MQTT] stack free: Control=1848 Sensor=1588 AI=5656 MQTT=5672 Display=1912
+[282305] [Sensor] t=23.2 h=62.4 tank=100% raw=2097
+[284305] [Sensor] t=23.2 h=62.4 tank=100% raw=2098
+[286305] [Sensor] t=23.2 h=62.4 tank=100% raw=2093
+[288305] [Sensor] t=23.3 h=62.4 tank=100% raw=2089
+[288305] [AI] tank_empty conf=0.85 time=139 us (h=62.4 slope=0.07/min mist=0.40 dh=0.0)
+[290305] [Sensor] t=23.2 h=62.4 tank=100% raw=2086
+[292067] [MQTT] stack free: Control=1848 Sensor=1588 AI=5656 MQTT=5672 Display=1912
+[292305] [Sensor] t=23.2 h=62.4 tank=100% raw=2083
+[294305] [Sensor] t=23.2 h=62.4 tank=100% raw=2082
+[296305] [Sensor] t=23.2 h=62.4 tank=100% raw=2081
+[298305] [Control] MISTING -> FAULT (ai_tank) mode=AUTO mist=0 fan=0
+[298306] [AI] tank_empty conf=0.87 time=138 us (h=62.4 slope=0.02/min mist=0.57 dh=-0.0)
+[298306] [Sensor] t=23.2 h=62.4 tank=100% raw=2077
+[300305] [Sensor] t=23.2 h=62.4 tank=100% raw=2068
+[302076] [MQTT] stack free: Control=1848 Sensor=1588 AI=5656 MQTT=5672 Display=1912
+[302305] [Sensor] t=23.2 h=62.4 tank=100% raw=2069
+[304305] [Sensor] t=23.2 h=62.4 tank=100% raw=2075
+[306305] [Sensor] t=23.2 h=62.4 tank=100% raw=2070
+[308305] [Sensor] t=23.2 h=62.4 tank=100% raw=2064
+[308305] [AI] tank_empty conf=0.87 time=135 us (h=62.4 slope=-0.00/min mist=0.57 dh=0.0)
+[310305] [Sensor] t=23.2 h=62.4 tank=100% raw=2068
+[312085] [MQTT] stack free: Control=1848 Sensor=1588 AI=5656 MQTT=5672 Display=1912
+[312305] [Sensor] t=23.2 h=62.4 tank=100% raw=2052
+[314305] [Sensor] t=23.2 h=62.5 tank=100% raw=2058
+[316305] [Sensor] t=23.2 h=62.4 tank=100% raw=2058
+[318305] [Sensor] t=23.2 h=62.5 tank=100% raw=2051
+[318306] [AI] tank_empty conf=0.88 time=134 us (h=62.5 slope=0.04/min mist=0.57 dh=0.0)
+[320305] [Sensor] t=23.2 h=62.4 tank=100% raw=2057
+[322094] [MQTT] stack free: Control=1848 Sensor=1588 AI=5656 MQTT=5672 Display=1912
+[322305] [Sensor] t=23.2 h=62.5 tank=100% raw=2055
+[324305] [Sensor] t=23.2 h=62.5 tank=100% raw=2050
+[326305] [Sensor] t=23.2 h=62.5 tank=100% raw=2050
+[328305] [Sensor] t=23.2 h=62.5 tank=100% raw=2050
+[328305] [AI] tank_empty conf=0.89 time=131 us (h=62.5 slope=0.10/min mist=0.50 dh=0.0)
+[330305] [Sensor] t=23.2 h=62.5 tank=100% raw=2042
+[332103] [MQTT] stack free: Control=1848 Sensor=1588 AI=5656 MQTT=5672 Display=1912

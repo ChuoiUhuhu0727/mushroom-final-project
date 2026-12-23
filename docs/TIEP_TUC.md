@@ -22,7 +22,7 @@ Log từ board thật nằm trong `evidence/`.
 1. Mỗi lần đổi Wi-Fi, IP của Pi có thể đổi: xem IP mới, sửa `MQTT_HOST` rồi nạp lại board.
 2. Nối máy phun qua relay: [DAU_DAY.md](DAU_DAY.md) bước 5. Cần một sợi cáp USB-A sang USB-C để cắt sợi đỏ.
    Không cắt cặp dây đỏ đen từ bo xanh ra đầu phun.
-3. Cố định cảm biến nước vào bình. Khi thử, số đo từng nhảy từ 100% xuống 31%, chưa rõ do cầm tay hay do dây lỏng.
+3. Dán chặt cảm biến nước vào thành bình. Để yên thì ổn định (raw 2042–2118 trong 1 phút, giảm dần chậm); cầm tay thì số nhảy mạnh.
 4. Lắp vào hộp, thu dữ liệu thật, train lại AI: README mục 4.
 5. Tổng duyệt demo đúng mạng và nguồn sẽ dùng trên lớp.
 

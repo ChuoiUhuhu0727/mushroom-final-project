@@ -16,3 +16,4 @@
 | 23/12/2026 | Giang | Hướng dẫn tải về và làm tiếp | Claude viết `docs/TIEP_TUC.md`, thử tải về và chạy lại | Yêu cầu đưa lên GitHub |
 | 23/12/2026 | Giang | Chuyển Mosquitto, database, web sang Raspberry Pi | Claude viết đoạn cài Wi-Fi trên thẻ nhớ, cài đặt Pi, chạy test, lưu log | Cắm thẻ, gõ mật khẩu Wi-Fi và mật khẩu Pi, bật Pi |
 | 23/12/2026 | Giang | Nối quạt qua L298N, điều khiển từ web | Claude viết chương trình thử quạt, chỉnh mức thấp nhất, gửi lệnh qua Pi | Đấu dây, đo mức quạt quay được, sửa dây cảm biến nước, xác nhận quạt quay |
+| 23/12/2026 | Giang | Kiểm tra độ ổn định cảm biến nước | Claude đo 1 phút và tính độ dao động | Dán cảm biến vào cốc, để yên |
