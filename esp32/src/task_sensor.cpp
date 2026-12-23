@@ -33,7 +33,7 @@ static int readTank() {
 static bool buttonPressed() {
   static bool stable = false;
   static int same = 0;
-  bool down = digitalRead(PIN_BUTTON) == LOW || digitalRead(PIN_BUTTON_BOOT) == LOW;
+  bool down = digitalRead(PIN_BUTTON) == LOW;
   same = down == stable ? 0 : same + 1;
   if (same < 3) return false;
   same = 0;
@@ -44,7 +44,6 @@ static bool buttonPressed() {
 void sensorTask(void*) {
   DHT20 dht(&Wire);
   pinMode(PIN_BUTTON, INPUT_PULLUP);
-  pinMode(PIN_BUTTON_BOOT, INPUT_PULLUP);
   if (HAS_TANK_SENSOR) setupTank();
   esp_task_wdt_add(nullptr);
 

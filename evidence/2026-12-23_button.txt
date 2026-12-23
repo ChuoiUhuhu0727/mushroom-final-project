@@ -1,0 +1,40 @@
+# REAL board, BOOT button (GPIO0), 2026-12-23 13:39:00
+[8304] [Sensor] t=24.2 h=60.8 tank=0% raw=0
+[10252] [MQTT] Wi-Fi attempt failed (status 1)
+[10304] [Sensor] t=24.2 h=60.9 tank=0% raw=1
+[12304] [Sensor] t=24.2 h=60.9 tank=0% raw=0
+[14304] [Sensor] t=24.2 h=61.0 tank=0% raw=0
+[16304] [Sensor] t=24.2 h=60.9 tank=0% raw=0
+[18304] [Sensor] t=24.2 h=60.9 tank=0% raw=0
+[20304] [Sensor] t=24.2 h=60.9 tank=0% raw=0
+[21256] [MQTT] Wi-Fi attempt failed (status 1)
+[22304] [Sensor] t=24.2 h=60.9 tank=0% raw=7
+[24304] [Sensor] t=24.2 h=60.8 tank=0% raw=0
+[26304] [Sensor] t=24.2 h=60.7 tank=0% raw=0
+[28304] [Sensor] t=24.2 h=60.7 tank=0% raw=10
+[30304] [Sensor] t=24.2 h=60.7 tank=0% raw=0
+[32304] [Sensor] t=24.2 h=60.7 tank=0% raw=0
+[33260] [MQTT] Wi-Fi attempt failed (status 1)
+[34304] [Sensor] t=24.2 h=61.1 tank=0% raw=8
+[36304] [Sensor] t=24.2 h=64.1 tank=0% raw=0
+[38304] [Sensor] t=24.2 h=66.2 tank=0% raw=3
+[40304] [Sensor] t=24.2 h=64.7 tank=0% raw=0
+[42304] [Sensor] t=24.2 h=63.5 tank=0% raw=0
+[44304] [Sensor] t=24.2 h=62.8 tank=0% raw=1
+[46304] [Sensor] t=24.2 h=62.2 tank=0% raw=0
+[47264] [MQTT] Wi-Fi attempt failed (status 1)
+[48304] [Sensor] t=24.2 h=61.9 tank=0% raw=0
+[48542] [Sensor] button pressed
+[50304] [Sensor] t=24.2 h=61.7 tank=0% raw=2
+[51222] [Sensor] button pressed
+[52304] [Sensor] t=24.2 h=61.8 tank=0% raw=0
+[53482] [Sensor] button pressed
+[54304] [Sensor] t=24.2 h=61.8 tank=0% raw=3
+[56304] [Sensor] t=24.2 h=61.7 tank=0% raw=0
+[58304] [Sensor] t=24.2 h=61.5 tank=0% raw=0
+[58304] [AI] need_mist conf=1.00 time=183 us (h=61.5 slope=2.04/min mist=0.00 dh=0.0)
+[60304] [Sensor] t=24.2 h=61.6 tank=0% raw=0
+[62304] [Sensor] t=24.2 h=61.6 tank=0% raw=6
+[64304] [Sensor] t=24.2 h=61.6 tank=0% raw=0
+[65268] [MQTT] Wi-Fi attempt failed (status 1)
+[66304] [Sensor] t=24.2 h=61.4 tank=0% raw=0

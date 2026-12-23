@@ -30,7 +30,7 @@ Unplug the power first; all GPIO are 3.3 V.
 | USB-C humidifier, 5 V | relay COM and NO, own USB charger | misting |
 | L298N | IN1 to D4 (GPIO7), IN2 to GND | drives the fan with PWM |
 | Fan 3010, 5 V | L298N OUT1, OUT2 | ventilation |
-| 6x6 push button | D2 (GPIO5) to GND | AUTO/MANUAL, fault reset |
+| BOOT button on the YoloUNO | GPIO0, nothing to wire | AUTO/MANUAL, fault reset |
 | Raspberry Pi 4 | Wi-Fi | MQTT broker, database, dashboard |
 
 1. Copy `esp32/include/secrets.h.example` to `secrets.h`; fill in the 2.4 GHz Wi-Fi and the broker IP.

@@ -14,8 +14,7 @@ constexpr uint8_t PIN_SDA = 11, PIN_SCL = 12;
 constexpr uint8_t PIN_TANK_ADC = 1;           // A0, ADC1 (ADC2 does not work with Wi-Fi)
 constexpr uint8_t PIN_MIST = 6;               // D3 -> relay IN; the relay switches the USB humidifier
 constexpr uint8_t PIN_FAN = 7;                // D4 -> L298N IN1 (IN2 to GND, ENA jumper on)
-constexpr uint8_t PIN_BUTTON = 5;             // D2, 6x6 push button to GND, LOW when pressed
-constexpr uint8_t PIN_BUTTON_BOOT = 0;        // BOOT button on the board does the same job
+constexpr uint8_t PIN_BUTTON = 0;             // BOOT button on the board, LOW when pressed
 constexpr uint8_t PIN_PIXEL = 45;
 constexpr uint8_t LCD_ADDRESSES[] = {0x21, 0x27, 0x3F};
 

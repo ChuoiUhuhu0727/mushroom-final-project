@@ -16,7 +16,7 @@ Tên chân trên module có thể in hơi khác. Không chắc thì chụp ảnh
 | Máy phun sương USB-C 5V | Tạo ẩm |
 | L298N | Mạch công suất cho quạt, vì chân YoloUNO không đủ sức chạy quạt |
 | Quạt 3010 5V | Thông gió |
-| Nút nhấn 6x6 | Đổi AUTO/MANUAL. Khi đang lỗi thì là nút xóa lỗi |
+| Nút BOOT có sẵn trên YoloUNO | Đổi AUTO/MANUAL. Khi đang lỗi thì là nút xóa lỗi |
 
 Cần thêm: dây cắm, breadboard, 2 củ sạc 5V (loại 2A trở lên cho YoloUNO), **một sợi cáp USB-A sang USB-C cũ để cắt**, bình nước nhỏ, hộp nhựa làm nhà nấm.
 
@@ -47,7 +47,9 @@ Chỉ nhúng phần có các vạch kim loại. Phần có linh kiện và chân
 **Hiệu chỉnh:** xem số `raw` trên Serial lúc cảm biến khô và lúc nước đầy, rồi ghi vào `TANK_RAW_EMPTY`, `TANK_RAW_FULL` trong `esp32/include/config.h`.
 
 ## Bước 3. Nút nhấn
-Đặt nút ngang rãnh giữa breadboard. Lấy hai chân **chéo nhau**: một chân vào D2, chân kia vào GND. Không cần điện trở.
+Dùng nút **BOOT** có sẵn trên YoloUNO, không phải đấu dây. Chân D2 để trống.
+
+Đừng nhấn nhầm nút RESET, và đừng giữ BOOT lúc đang cắm điện, vì board sẽ vào chế độ nạp code và không chạy chương trình.
 
 **Đúng là:** nhấn một lần thì Serial in `button pressed`.
 
