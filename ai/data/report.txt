@@ -1,0 +1,11 @@
+train 26880 examples, test 6720 examples, split by session
+== SIMULATED test sessions: 6720 examples, accuracy 0.918
+   rows = truth, columns = prediction
+                 normal  need_mist  need_vent tank_empty
+normal             3599        103         98         30   recall 0.940   precision 0.976
+need_mist            63       1856         29        144   recall 0.887   precision 0.922
+need_vent            13          1        231          1   recall 0.939   precision 0.642
+tank_empty           12         53          2        485   recall 0.879   precision 0.735
+   with confidence >= 0.7: 0.845 of examples, accuracy 0.967
+== REAL test sessions: NO DATA YET. The accuracy on the real grow house is unknown.
+== if-else on current values, same simulated test: accuracy 0.818, tank_empty recall 0.000

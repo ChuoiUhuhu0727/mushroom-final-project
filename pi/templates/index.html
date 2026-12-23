@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mushroom Grow House</title>
+<link rel="icon" href="data:,">
+<style>
+:root { color-scheme: light; --page:#f4f5f4; --surface:#fff; --text:#191919; --muted:#666;
+  --line:#e2e4e2; --series:#257de0; --band:#0aac2318; --mist:#257de026;
+  --good:#0aac23; --warning:#fbb315; --serious:#f18a59; --critical:#dc3c3d; }
+@media (prefers-color-scheme: dark) { :root { color-scheme: dark; --page:#101110; --surface:#191919;
+  --text:#efefef; --muted:#9c9c9c; --line:#333; --series:#338ced; --mist:#338ced40; --band:#0aac2326; } }
+* { box-sizing: border-box; }
+body { font: 15px/1.45 system-ui, "Segoe UI", sans-serif; margin: 0 auto; padding: 20px;
+  max-width: 1160px; background: var(--page); color: var(--text); }
+header { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: baseline; margin-bottom: 14px; }
+h1 { font-size: 22px; margin: 0; } h2 { font-size: 14px; margin: 0; font-weight: 600; }
+.muted { color: var(--muted); font-size: 13px; }
+.grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); margin-bottom: 12px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; min-width: 0; }
+.value { font-size: 28px; font-weight: 600; white-space: nowrap; }
+.dot { display: inline-block; width: 11px; height: 11px; border-radius: 50%; background: var(--muted); margin-right: 6px; }
+#banner { background: var(--critical); color: #fff; padding: 9px 14px; border-radius: 8px; margin-bottom: 12px; font-weight: 600; }
+.stale .value { opacity: .4; }
+.controls { display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center; margin-bottom: 12px; }
+button, select { font: inherit; padding: 7px 14px; border-radius: 6px; border: 1px solid var(--line);
+  background: var(--surface); color: var(--text); cursor: pointer; }
+button:hover:enabled { border-color: var(--series); }
+button.active { background: #2370cd; border-color: #2370cd; color: #fff; }
+button:disabled, input:disabled { opacity: .4; cursor: not-allowed; }
+.charts { display: grid; gap: 12px; margin-bottom: 12px; }
+.head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+svg { display: block; width: 100%; height: 150px; touch-action: pan-y; }
+svg text { fill: var(--muted); font-size: 11px; }
+#tip { position: fixed; pointer-events: none; background: var(--surface); border: 1px solid var(--line);
+  border-radius: 6px; padding: 5px 9px; font-size: 13px; box-shadow: 0 2px 8px #0003; }
+#log { font: 13px/1.5 Consolas, monospace; height: 220px; overflow-y: auto; white-space: pre-wrap; margin-top: 6px; }
+table { border-collapse: collapse; font-size: 13px; width: 100%; } td, th { text-align: right; padding: 3px 8px; border-bottom: 1px solid var(--line); }
+th:first-child, td:first-child { text-align: left; }
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<header><h1>Mushroom Grow House</h1>
+  <span id="link" class="muted">connecting…</span></header>
+<div id="banner" role="alert" hidden></div>
+
+<div class="grid" id="cards">
+  <div class="card"><h2>Temperature</h2><div class="value" id="t">–</div><div class="muted" id="tStats"></div></div>
+  <div class="card"><h2>Humidity</h2><div class="value" id="h">–</div><div class="muted" id="hStats"></div></div>
+  <div class="card"><h2>Water tank</h2><div class="value" id="tank">–</div><div class="muted" id="tankNote"></div></div>
+  <div class="card"><h2>State</h2><div class="value" id="state">–</div><div class="muted" id="outputs"></div></div>
+  <div class="card"><h2>AI result</h2><div class="value" id="ai" style="font-size:22px">–</div><div class="muted" id="conf"></div></div>
+  <div class="card"><h2>Next misting in</h2><div class="value" id="next">–</div><div class="muted" id="method"></div></div>
+</div>
+
+<div class="card controls">
+  <button id="auto">AUTO</button><button id="manual">MANUAL</button>
+  <button id="mist">Mist on</button>
+  <label>Fan <input type="range" id="fan" min="0" max="100" step="10" value="0"> <span id="fanVal">0 %</span></label>
+  <button id="reset">Reset fault</button>
+  <span class="muted" id="cmdNote" role="status"></span>
+</div>
+
+<div class="controls"><label>History: <select id="minutes">
+  <option value="10">10 minutes</option><option value="60" selected>1 hour</option>
+  <option value="360">6 hours</option><option value="1440">24 hours</option></select></label>
+  <span class="muted">Blue areas: misting. Green band: target humidity 80–90 %.</span></div>
+<div class="charts">
+  <div class="card"><h2>Humidity (%)</h2><svg id="c_h"></svg></div>
+  <div class="card"><h2>Temperature (°C)</h2><svg id="c_t"></svg></div>
+  <div class="card"><h2>Water tank (%)</h2><svg id="c_tank"></svg></div>
+</div>
+<details class="card" style="margin-bottom:12px"><summary>Latest history as a table</summary>
+  <table><thead><tr><th>Time</th><th>Humidity %</th><th>Temp °C</th><th>Tank %</th></tr></thead><tbody id="rows"></tbody></table></details>
+<div class="card"><h2>Log</h2><div id="log"></div></div>
+<div id="tip" hidden></div>
+
+<script>
+const $ = id => document.getElementById(id);
+const num = (v, d = 1) => v === null || v === undefined ? "–" : v.toFixed(d);
+const clock = ts => new Date(ts * 1000).toLocaleTimeString("en-GB");
+const COLORS = { IDLE: "good", MISTING: "series", VENTING: "warning", FAULT: "critical" };
+const FAULTS = { sensor: "DHT20 sensor is not answering", tank: "water tank is empty",
+                 ai_tank: "AI: misting does not raise the humidity. Check the tank, then press Reset fault" };
+let lastLog = 0, nextTs = null, clockOffset = 0, history = [], status = null;
+
+async function getJson(url) {
+  const r = await fetch(url);
+  if (!r.ok) throw new Error(url + " " + r.status);
+  return r.json();
+}
+
+function show(s) {
+  status = s;
+  clockOffset = s.now - Date.now() / 1000;      // the Pi clock can differ from this computer
+  const m = s.telemetry || {}, on = s.online;
+  $("cards").classList.toggle("stale", !on);
+  $("link").textContent = `Broker ${s.broker ? "connected" : "disconnected"} · ESP32 ${on ? "online" : "offline"}`
+    + (s.age_s === null ? "" : ` · last data ${Math.round(s.age_s)} s ago`)
+    + (s.esp.fake ? " · SIMULATED DATA" : "");
+  const problem = !s.broker ? "MQTT broker is not connected"
+    : !on ? "ESP32 is offline: the values below are old"
+    : m.fault ? "FAULT: " + (FAULTS[m.fault] || m.fault) : "";
+  $("banner").hidden = !problem; $("banner").textContent = problem;
+  $("t").textContent = num(m.t) + " °C"; $("h").textContent = num(m.h) + " %";
+  $("tank").textContent = num(m.tank, 0) + " %";
+  $("tankNote").textContent = s.telemetry && m.tank == null ? "no level sensor" : "";
+  $("state").innerHTML = '<span class="dot"></span>';
+  $("state").firstChild.style.background = `var(--${COLORS[m.state] || "muted"})`;
+  $("state").append(m.state || "–");
+  $("outputs").textContent = s.telemetry ? `${m.mode} · mist ${m.mist ? "on" : "off"} · fan ${m.fan} %` : "";
+  $("ai").textContent = m.ai || "–"; $("conf").textContent = m.conf == null ? "" : `confidence ${Math.round(m.conf * 100)} %`;
+  const st = s.analytics.stats;
+  for (const k of ["t", "h"])
+    $(k + "Stats").textContent = st && st[k].avg !== null
+      ? `1 h: ${num(st[k].min)} – ${num(st[k].max)}, avg ${num(st[k].avg)}` : "";
+  nextTs = on ? s.analytics.next_ts : null;
+  $("method").textContent = s.analytics.next_ts === null ? (s.analytics.events < 4 ? `learning: ${s.analytics.events} of 4 mistings` : "ready after the next misting")
+    : s.analytics.method + (s.analytics.error_s === null ? "" : `, last error ${s.analytics.error_s} s`);
+
+  const manual = m.mode === "MANUAL";
+  $("auto").classList.toggle("active", on && !manual); $("manual").classList.toggle("active", on && manual);
+  $("auto").disabled = $("manual").disabled = !on;
+  $("mist").disabled = $("fan").disabled = !(on && manual && m.state !== "FAULT");
+  $("mist").textContent = m.mist ? "Mist off" : "Mist on"; $("mist").classList.toggle("active", !!m.mist);
+  $("reset").disabled = !(on && m.state === "FAULT");
+  if (document.activeElement !== $("fan")) { $("fan").value = m.fan || 0; $("fanVal").textContent = (m.fan || 0) + " %"; }
+}
+
+function countdown() {
+  const left = nextTs === null ? null : nextTs - Date.now() / 1000 - clockOffset;
+  $("next").textContent = left === null ? "–" : left <= 0 ? "due now"
+    : left < 90 ? Math.round(left) + " s" : Math.floor(left / 60) + " min " + Math.round(left % 60) + " s";
+}
+
+// ---- charts: plain SVG, no library, works without internet ----
+const M = { l: 38, r: 48, t: 10, b: 20 }, H = 150;
+function draw(key, unit, minSpan, lo0, hi0) {
+  const svg = $("c_" + key), W = svg.clientWidth, minutes = +$("minutes").value;
+  const x1 = Date.now() / 1000 + clockOffset, x0 = x1 - minutes * 60;
+  const pts = history.filter(p => p[key] !== null);
+  if (!pts.length) { svg.innerHTML = `<text x="${W / 2}" y="75" text-anchor="middle">no data yet</text>`; return; }
+  let lo = Math.min(...pts.map(p => p[key])), hi = Math.max(...pts.map(p => p[key]));
+  const mid = (lo + hi) / 2, half = Math.max(minSpan, (hi - lo) * 1.15) / 2;
+  lo = Math.max(lo0, Math.floor(mid - half)); hi = Math.min(hi0, Math.ceil(mid + half));
+  const X = ts => M.l + (ts - x0) / (x1 - x0) * (W - M.l - M.r);
+  const Y = v => M.t + (hi - v) / (hi - lo) * (H - M.t - M.b);
+  let out = "";
+  if (key === "h") {
+    const a = Math.min(90, hi), b = Math.max(80, lo);
+    if (a > b) out += `<rect x="${M.l}" width="${W - M.l - M.r}" y="${Y(a)}" height="${Y(b) - Y(a)}" fill="var(--band)"/>`;
+    history.forEach((p, i) => { const q = history[i + 1];
+      if (p.mist && q && q.ts - p.ts < 60 + minutes) out += `<rect x="${X(p.ts)}" width="${X(q.ts) - X(p.ts)}" y="${M.t}" height="${H - M.t - M.b}" fill="var(--mist)"/>`; });
+  }
+  for (let i = 0; i <= 2; i++) { const v = lo + (hi - lo) * i / 2;
+    out += `<line x1="${M.l}" x2="${W - M.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${M.l - 6}" y="${Y(v) + 4}" text-anchor="end">${+v.toFixed(1)}</text>`; }
+  for (let i = 0; i <= 4; i++) { const ts = x0 + (x1 - x0) * i / 4;
+    out += `<text x="${X(ts)}" y="${H - 4}" text-anchor="middle">${clock(ts).slice(0, 5)}</text>`; }
+  // break the line where data is missing, instead of drawing over the gap
+  const gap = Math.max(15, minutes * 60 / 600 * 4);
+  let d = "", prev = null;
+  for (const p of history) {
+    if (p[key] === null) { prev = null; continue; }
+    d += `${prev !== null && p.ts - prev < gap ? "L" : "M"}${X(p.ts).toFixed(1)} ${Y(p[key]).toFixed(1)}`; prev = p.ts;
+  }
+  const last = pts[pts.length - 1];
+  out += `<path d="${d}" fill="none" stroke="var(--series)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+    <circle cx="${X(last.ts)}" cy="${Y(last[key])}" r="4" fill="var(--series)" stroke="var(--surface)" stroke-width="2"/>
+    <text x="${X(last.ts) + 8}" y="${Y(last[key]) + 4}" style="fill:var(--text);font-weight:600">${num(last[key])}</text>
+    <line class="cross" y1="${M.t}" y2="${H - M.b}" stroke="var(--muted)" visibility="hidden"/>`;
+  svg.innerHTML = out;
+  svg.onpointermove = e => {
+    const box = svg.getBoundingClientRect(), ts = x0 + (e.clientX - box.left - M.l) / (W - M.l - M.r) * (x1 - x0);
+    const p = pts.reduce((a, b) => Math.abs(b.ts - ts) < Math.abs(a.ts - ts) ? b : a);
+    const c = svg.querySelector(".cross"); c.setAttribute("x1", X(p.ts)); c.setAttribute("x2", X(p.ts)); c.setAttribute("visibility", "visible");
+    const tip = $("tip"); tip.hidden = false; tip.textContent = `${clock(p.ts)}  ${num(p[key])} ${unit}`;
+    tip.style.left = Math.min(innerWidth - 160, e.clientX + 12) + "px"; tip.style.top = e.clientY - 38 + "px";
+  };
+  svg.onpointerleave = () => { $("tip").hidden = true; svg.querySelector(".cross")?.setAttribute("visibility", "hidden"); };
+}
+function drawAll() { draw("h", "%", 10, 0, 100); draw("t", "°C", 4, -20, 80); draw("tank", "%", 20, 0, 100); }
+
+async function refreshHistory() {
+  history = await getJson("/api/history?minutes=" + $("minutes").value);
+  if (!document.querySelector("svg:hover")) drawAll();      // do not move the chart under the mouse
+  $("rows").innerHTML = history.slice(-20).reverse().map(p =>
+    `<tr><td>${clock(p.ts)}</td><td>${num(p.h)}</td><td>${num(p.t)}</td><td>${num(p.tank, 0)}</td></tr>`).join("");
+}
+
+async function send(cmd, val) {
+  $("cmdNote").textContent = "sending…";
+  try {
+    const r = await fetch("/api/cmd", { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(val === undefined ? { cmd } : { cmd, val }) });
+    const a = await r.json();
+    $("cmdNote").textContent = a.ok ? `sent: ${cmd} ${val ?? ""}` : "not sent: " + a.error;
+  } catch { $("cmdNote").textContent = "not sent: the gateway does not answer"; }
+}
+$("auto").onclick = () => send("mode", "AUTO"); $("manual").onclick = () => send("mode", "MANUAL");
+$("mist").onclick = () => send("mist", status.telemetry.mist ? 0 : 1);
+$("fan").oninput = e => $("fanVal").textContent = e.target.value + " %";
+$("fan").onchange = e => { send("fan", +e.target.value); e.target.blur(); };
+$("reset").onclick = () => send("reset");
+$("minutes").onchange = () => refreshHistory().catch(() => {});
+addEventListener("resize", drawAll);
+
+// Next request starts 1 s after the previous answer, so requests never overlap.
+let round = 0;
+async function poll() {
+  try {
+    show(await getJson("/api/status"));
+    const lines = await getJson("/api/log?since=" + lastLog), box = $("log");
+    if (lines.length) {
+      const bottom = box.scrollHeight - box.scrollTop - box.clientHeight < 30;
+      box.append(lines.map(l => l.text + "\n").join("")); lastLog = lines[lines.length - 1].id;
+      if (bottom) box.scrollTop = box.scrollHeight;
+    }
+    if (round++ % 5 === 0) await refreshHistory();
+  } catch (e) {
+    $("banner").hidden = false; $("banner").textContent = "The gateway does not answer";
+    lastLog = 0; $("log").textContent = ""; nextTs = null;    // a restarted gateway counts from 1
+  }
+  setTimeout(poll, 1000);
+}
+poll();
+setInterval(countdown, 500);
+</script>
+</body>
+</html>

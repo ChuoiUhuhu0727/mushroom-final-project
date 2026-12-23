@@ -1,0 +1,9 @@
+.pio/
+.vscode/
+__pycache__/
+.venv/
+*.db
+*.db-*
+# mat khau Wi-Fi / MQTT: khong bao gio dua len GitHub
+secrets.h
+.env
