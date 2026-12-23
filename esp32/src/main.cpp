@@ -19,6 +19,11 @@ void logLine(const char* task, const char* fmt, ...) {
   // With a 0 ms timeout, Serial drops a line when another task is printing at the same
   // moment. Waiting here for our turn keeps every line; the wait is well under 1 ms.
   Lock l(logMutex);
+  // When nobody reads the log, the buffer fills up. Writing into a full buffer makes the
+  // USB driver of Arduino core 2.0.17 stop for good, so skip the line and count it.
+  static uint32_t skipped = 0;
+  if (Serial.availableForWrite() < (int)strlen(line) + 60) { skipped++; return; }
+  if (skipped) { Serial.printf("[%lu] [Log] %lu lines skipped, nobody was reading\n", (unsigned long)millis(), (unsigned long)skipped); skipped = 0; }
   Serial.print(line);
 }
 
