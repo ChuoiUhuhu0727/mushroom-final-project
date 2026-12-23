@@ -83,7 +83,7 @@ const num = (v, d = 1) => v === null || v === undefined ? "–" : v.toFixed(d);
 const clock = ts => new Date(ts * 1000).toLocaleTimeString("en-GB");
 const COLORS = { IDLE: "good", MISTING: "series", VENTING: "warning", FAULT: "critical" };
 const FAULTS = { sensor: "DHT20 sensor is not answering", tank: "water tank is empty",
-                 ai_tank: "AI: misting does not raise the humidity. Check the tank, then press Reset fault" };
+                 ai_tank: "AI: misting does not raise the humidity. Check the water tank and the door, then press Reset fault" };
 let lastLog = 0, nextTs = null, clockOffset = 0, history = [], status = null;
 
 async function getJson(url) {

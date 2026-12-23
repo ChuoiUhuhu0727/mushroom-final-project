@@ -28,5 +28,5 @@ for _ in range(300):
     else:
         full += 1
         false += bool(len(alarm))
-print(f"tank with water: {false} of {full} sessions (15 min each) had a false FAULT")
-print(f"empty tank:      {found} of {empty} sessions were detected")
+print(f"misting works:         {false} of {full} sessions (15 min each) had a false FAULT")
+print(f"empty tank, open door: {found} of {empty} sessions were detected")

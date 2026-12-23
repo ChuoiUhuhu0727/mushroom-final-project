@@ -71,7 +71,13 @@ python -m venv .venv
 ## 4. AI
 
 A 7 -> 16 -> 4 network looks at the last 60 s and answers `normal`, `need_mist`, `need_vent` or `tank_empty`.
-It does not see the tank gauge: it finds an empty tank because misting does not raise the humidity.
+It looks at the trend, which a single threshold cannot do:
+
+- Mist is on but the humidity does not rise: `tank_empty` (the tank is empty, **or the door is open**).
+- Humidity drops much faster than usual: `need_mist`, earlier than the 80 % limit.
+- Humidity stays above 90 % for a minute: `need_vent`.
+
+It does not see the tank gauge. Two `tank_empty` answers in a row put the system in FAULT.
 
 ```
 python ai/simulate.py                                 simulated data
@@ -79,18 +85,19 @@ python ai/from_db.py pi/greenhouse.db --session day1  real data from the gateway
 python ai/train.py && python ai/export_model.py && python ai/test_model.py
 ```
 
+`ai/data/sim.csv` is not in Git; `simulate.py` makes the same file again (fixed random seed).
 The current model is trained on **simulated data only**; see `ai/data/report.txt`. Accuracy on the real grow house is not known yet.
 
 The DHT20 and the humidifier must share one small, partly closed box. In an open room the
 humidity does not rise while misting, and the AI then correctly reports `tank_empty` and stops
-with FAULT after about 30-60 s. The same happens if the humidifier itself did not start.
+with FAULT, usually during the second misting (100-140 s in our simulated tests). The same happens if the humidifier itself did not start.
 
 ## 5. Tests
 
 ```
 python -m unittest discover -s pi/tests    predictor, message checks, database
 python tools/e2e_test.py                   broker + gateway + simulated board
-python ai/test_model.py                    state machine rules; C++ and Python AI give the same result (needs Node.js)
+python ai/test_model.py                    state machine rules; AI situations; C++ and Python AI give the same result (needs Node.js)
 ```
 
 ## Sources

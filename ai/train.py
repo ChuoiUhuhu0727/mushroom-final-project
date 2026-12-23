@@ -13,7 +13,7 @@ import numpy as np
 from features import FEATURES, LABELS
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-HIDDEN, EPOCHS, BATCH, LR = 16, 60, 256, 3e-3
+HIDDEN, EPOCHS, BATCH, LR = 16, 200, 256, 3e-3
 
 
 def load():
@@ -41,8 +41,8 @@ def train(X, y, rng):
     p = {"W1": rng.normal(0, np.sqrt(2 / X.shape[1]), (X.shape[1], HIDDEN)), "b1": np.zeros(HIDDEN),
          "W2": rng.normal(0, np.sqrt(2 / HIDDEN), (HIDDEN, len(LABELS))), "b2": np.zeros(len(LABELS))}
     m, v = ({k: np.zeros_like(w) for k, w in p.items()} for _ in range(2))
-    # rare classes count more, but only by the square root, to limit false alarms
-    weight = np.sqrt(len(y) / (len(LABELS) * np.maximum(1, np.bincount(y, minlength=len(LABELS)))))
+    # every class counts the same in total, so the rare tank_empty is learned well
+    weight = len(y) / (len(LABELS) * np.maximum(1, np.bincount(y, minlength=len(LABELS))))
     step = 0
     for epoch in range(EPOCHS):
         lr = LR * (1 - epoch / EPOCHS) + 1e-4

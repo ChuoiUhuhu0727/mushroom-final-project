@@ -4,6 +4,8 @@ __pycache__/
 .venv/
 *.db
 *.db-*
+# made again by ai/simulate.py
+ai/data/sim.csv
 # mat khau Wi-Fi / MQTT: khong bao gio dua len GitHub
 secrets.h
 .env

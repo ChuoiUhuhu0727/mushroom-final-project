@@ -73,6 +73,41 @@ static void testFsm() {
     CHECK(!r.f.mist && r.f.state == State::IDLE); }
 }
 
+// The whole decision chain of the board: air -> samples -> AI -> state machine.
+// Returns the second at which FAULT started, or -1.
+static int closedLoop(float mistPerS, float lossPerS, float h, int seconds, int phase) {
+  Fsm f;
+  Sample w[AI_WINDOW];
+  int n = 0;
+  for (int s = 0; s < seconds; s += 2) {
+    uint32_t now = s * 1000u + 1;
+    h += 2 * ((f.mist ? mistPerS : 0) - lossPerS);
+    if (h < 40) h = 40;
+    if (n == AI_WINDOW) { memmove(w, w + 1, sizeof(Sample) * (AI_WINDOW - 1)); n--; }
+    w[n++] = {26, h, f.mist ? 1.0f : 0.0f};
+    f.onSensor(26, h, 80, now);           // the gauge says 80 %: only the AI can notice
+    if (n == AI_WINDOW && s % 10 == phase) {
+      float x[N_IN], p[N_OUT];
+      extractFeatures(w, x);
+      int best = infer(x, p);
+      f.onAi((AiLabel)best, p[best], now);
+    }
+    if (f.state == State::FAULT) return s;
+  }
+  return -1;
+}
+
+static void testClosedLoop() {
+  for (int phase = 0; phase < 10; phase += 2) {
+    CHECK(closedLoop(0.25f, 0.03f, 84, 1800, phase) == -1);    // healthy for 30 min
+    CHECK(closedLoop(0.20f, 0.02f, 70, 1800, phase) == -1);    // healthy, very dry start
+    int flat = closedLoop(0, 0, 78, 600, phase), falling = closedLoop(0, 0.03f, 84, 600, phase);
+    printf("closed loop, AI phase %d s: FAULT after %d s (flat), %d s (falling)\n", phase, flat, falling);
+    CHECK(flat > 0 && flat <= 200);
+    CHECK(falling > 0 && falling <= 400);
+  }
+}
+
 int main(int argc, char** argv) {
   if (argc > 1 && !strcmp(argv[1], "ai")) {
     Sample w[AI_WINDOW];
@@ -87,6 +122,7 @@ int main(int argc, char** argv) {
     }
   }
   testFsm();
-  printf("FSM: %d/%d checks passed\n", total - failed, total);
+  testClosedLoop();
+  printf("FSM and closed loop: %d/%d checks passed\n", total - failed, total);
   return failed != 0;
 }
