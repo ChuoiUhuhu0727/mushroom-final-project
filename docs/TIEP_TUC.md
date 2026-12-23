@@ -9,8 +9,8 @@ Cập nhật 23/12/2026. Xong phần nào thì sửa bảng dưới đây rồi 
 | DHT20, LCD, đèn báo, cảm biến nước, nút BOOT | Đã chạy trên board thật |
 | Relay | Đã đóng ngắt đúng, chưa nối máy phun |
 | AI trên ESP32 | Đã chạy trên board thật, nhưng mới train bằng dữ liệu **giả lập** |
-| Wi-Fi, MQTT hai chiều, trang web | Đã chạy với board thật; Mosquitto và gateway đang ở **laptop** |
-| Raspberry Pi | **Chưa chuyển gateway sang.** Bắt buộc cho yêu cầu M1 (hai board trao đổi dữ liệu) |
+| Wi-Fi, MQTT hai chiều | Đã chạy giữa YoloUNO thật và **Raspberry Pi thật** |
+| Raspberry Pi: Mosquitto, database, trang web | Đã chạy, tự bật khi Pi có điện, board tự nối lại sau khi Pi khởi động lại |
 | Máy phun, quạt | Chưa nối |
 | Dữ liệu thật, train lại AI, tổng duyệt, report, video | Chưa làm |
 
@@ -18,7 +18,7 @@ Log từ board thật nằm trong `evidence/`.
 
 ## Việc tiếp theo
 
-1. Chuyển gateway sang Pi: README mục 2. Sau đó sửa `MQTT_HOST` thành IP của Pi rồi nạp lại board.
+1. Mỗi lần đổi Wi-Fi, IP của Pi có thể đổi: xem IP mới, sửa `MQTT_HOST` rồi nạp lại board.
 2. Nối máy phun qua relay: [DAU_DAY.md](DAU_DAY.md) bước 5. Cần một sợi cáp USB-A sang USB-C để cắt sợi đỏ.
    Không cắt cặp dây đỏ đen từ bo xanh ra đầu phun.
 3. Nối quạt qua L298N: [DAU_DAY.md](DAU_DAY.md) bước 6. Chỉnh `FAN_MIN_DUTY` trong `config.h`, 60 đang là số tạm.

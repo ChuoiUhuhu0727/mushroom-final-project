@@ -1,0 +1,73 @@
+# REAL board, log while the Raspberry Pi was rebooted, 2026-12-23 17:26:43
+[48305] [Sensor] t=23.6 h=62.7 tank=0% raw=1
+[50305] [Sensor] t=23.6 h=62.7 tank=0% raw=0
+[51319] [MQTT] stack free: Control=2076 Sensor=1588 AI=7304 MQTT=5540 Display=1912
+[52305] [Sensor] t=23.6 h=62.7 tank=0% raw=0
+[ 53129][E][WiFiClient.cpp:275] connect(): socket error on fd 48, errno: 104, "Connection reset by peer"
+[53139] [MQTT] broker 10.244.225.64 not reachable (rc -2)
+[53139] [MQTT] broker lost
+[54305] [Sensor] t=23.6 h=62.7 tank=0% raw=0
+[56305] [Sensor] t=23.6 h=62.7 tank=0% raw=3
+[57190] [MQTT] broker 10.244.225.64 not reachable (rc -2)
+[58305] [Sensor] t=23.6 h=62.6 tank=0% raw=1
+[58305] [AI] need_mist conf=1.00 time=173 us (h=62.6 slope=-0.71/min mist=0.00 dh=0.0)
+[60305] [Sensor] t=23.6 h=62.6 tank=0% raw=0
+[62241] [MQTT] broker 10.244.225.64 not reachable (rc -2)
+[62241] [MQTT] 3 failures in a row, joining the Wi-Fi again
+[62290] [MQTT] Wi-Fi lost, control keeps running
+[62292] [WiFi] disconnected, reason 8 ASSOC_LEAVE
+[62306] [Sensor] t=23.6 h=62.6 tank=0% raw=0
+[63357] [MQTT] Wi-Fi connected, IP 10.244.225.17
+[64305] [Sensor] t=23.6 h=62.7 tank=0% raw=0
+[66305] [Sensor] t=23.6 h=62.6 tank=0% raw=0
+[66358] [MQTT] broker 10.244.225.64 not reachable (rc -2)
+[68305] [Sensor] t=23.6 h=62.6 tank=0% raw=0
+[68305] [AI] need_mist conf=1.00 time=135 us (h=62.6 slope=-0.57/min mist=0.00 dh=0.0)
+[70305] [Sensor] t=23.6 h=62.6 tank=0% raw=8
+[70409] [MQTT] broker 10.244.225.64 not reachable (rc -2)
+[72305] [Sensor] t=23.6 h=62.6 tank=0% raw=0
+[74305] [Sensor] t=23.6 h=62.6 tank=0% raw=0
+[75460] [MQTT] broker 10.244.225.64 not reachable (rc -2)
+[75460] [MQTT] 3 failures in a row, joining the Wi-Fi again
+[75509] [MQTT] Wi-Fi lost, control keeps running
+[75511] [WiFi] disconnected, reason 8 ASSOC_LEAVE
+[76305] [Sensor] t=23.6 h=62.6 tank=0% raw=0
+[77155] [MQTT] Wi-Fi connected, IP 10.244.225.17
+[77503] [MQTT] broker connected (#2)
+[77507] [MQTT] stack fre=5540 Display=1912
+[78305] [Sensor] t=23.6 h=62.6 tank=0% raw=1
+[78306] [AI] need_mist conf=1.00 time=137 us (h=62.6 slope=-0.40/min mist=0.00 dh=0.0)
+[80305] [Sensor] t=23.6 h=62.6 tank=0% raw=0
+[82305] [Sensor] t=23.6 h=62.6 tank=0% raw=0
+[84305] [Sensor] t=23.6 h=62.6 tank=0% raw=0
+[86305] [Sensor] t=23.6 h=62.6 tank=0% raw=0
+[87166] [MQTT] stack free: Control=2076 Sensor=1588 AI=5656 MQTT=5540 Display=1912
+[88305] [Sensor] t=23.6 h=62.6 tank=0% raw=0
+[88305] [AI] need_mist conf=1.00 time=134 us (h=62.6 slope=-0.29/min mist=0.00 dh=0.0)
+[90305] [Sensor] t=23.6 h=62.5 tank=0% raw=0
+[92305] [Sensor] t=23.6 h=62.5 tank=0% raw=1
+[94305] [Sensor] t=23.6 h=62.6 tank=0% raw=0
+[96305] [Sensor] t=23.6 h=62.6 tank=0% raw=0
+[97175] [MQTT] stack free: Control=2076 Sensor=1588 AI=5656 MQTT=5540 Display=1912
+[98305] [Sensor] t=23.6 h=62.5 tank=0% raw=0
+[98305] [AI] need_mist conf=1.00 time=132 us (h=62.5 slope=-0.23/min mist=0.00 dh=0.0)
+[100305] [Sensor] t=23.6 h=62.6 tank=0% raw=2
+[102305] [Sensor] t=23.7 h=62.6 tank=0% raw=0
+[104305] [Sensor] t=23.6 h=62.8 tank=0% raw=0
+[106305] [Sensor] t=23.6 h=63.0 tank=0% raw=0
+[107183] [MQTT] stack free: Control=2076 Sensor=1588 AI=5656 MQTT=5540 Display=1912
+[108305] [Sensor] t=23.6 h=63.1 tank=0% raw=0
+[108305] [AI] need_mist conf=1.00 time=140 us (h=63.1 slope=0.05/min mist=0.00 dh=0.0)
+[110305] [Sensor] t=23.6 h=63.1 tank=0% raw=0
+[112305] [Sensor] t=23.6 h=63.0 tank=0% raw=3
+[114305] [Sensor] t=23.6 h=62.9 tank=0% raw=0
+[116305] [Sensor] t=23.6 h=62.9 tank=0% raw=0
+[117192] [MQTT] stack free: Control=2076 Sensor=1588 AI=5656 MQTT=5540 Display=1912
+[118305] [Sensor] t=23.6 h=62.9 tank=0% raw=0
+[118305] [AI] need_mist conf=1.00 time=137 us (h=62.9 slope=0.39/min mist=0.00 dh=0.0)
+[120305] [Sensor] t=23.6 h=62.9 tank=0% raw=2
+[122305] [Sensor] t=23.6 h=62.8 tank=0% raw=0
+[124305] [Sensor] t=23.6 h=62.8 tank=0% raw=0
+[126305] [Sensor] t=23.6 h=62.8 tank=0% raw=0
+[127201] [MQTT] stack free: Control=2076 Sensor=1588 AI=5656 MQTT=5540 Display=1912
+[128305] [Sensor] t=23.6 h=62.7 tank=0% raw=0

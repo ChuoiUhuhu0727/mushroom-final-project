@@ -1,0 +1,32 @@
+# REAL board (YoloUNO) with broker and gateway on the REAL Raspberry Pi 4, board log, 2026-12-23 17:25:56
+# mode commands were sent through /api/cmd of the gateway on the Pi, the same call the dashboard buttons use
+[1255] [MQTT] Wi-Fi connected, IP 10.244.225.17
+[1380] [Display] LCD found at 0x21
+[1521] [MQTT] broker connected (#1)
+[1524] [MQTT] stack free: Control=2076 Sensor=1588 AI=7304 MQTT=5540 Display=1912
+[2305] [Sensor] t=23.6 h=63.3 tank=0% raw=0
+[4305] [Sensor] t=23.6 h=63.3 tank=0% raw=0
+[6305] [Sensor] t=23.6 h=63.2 tank=0% raw=0
+[8305] [Sensor] t=23.6 h=63.2 tank=0% raw=0
+[10305] [Sensor] t=23.6 h=63.2 tank=0% raw=0
+[11283] [MQTT] stack free: Control=2076 Sensor=1588 AI=7304 MQTT=5540 Display=1912
+[12305] [Sensor] t=23.6 h=63.2 tank=0% raw=0
+[14305] [Sensor] t=23.6 h=63.1 tank=0% raw=1
+[16305] [Sensor] t=23.6 h=63.1 tank=0% raw=0
+[18305] [Sensor] t=23.6 h=63.1 tank=0% raw=3
+[18539] [MQTT] command mode 1
+[18539] [Control] FAULT -> FAULT (tank) mode=MANUAL mist=0 fan=0
+[20305] [Sensor] t=23.6 h=63.0 tank=0% raw=0
+[21293] [MQTT] stack free: Control=2076 Sensor=1588 AI=7304 MQTT=5540 Display=1912
+[22305] [Sensor] t=23.6 h=63.0 tank=0% raw=0
+[24305] [Sensor] t=23.6 h=62.9 tank=0% raw=0
+[24696] [MQTT] command mode 0
+[24696] [Control] FAULT -> FAULT (tank) mode=AUTO mist=0 fan=0
+[26305] [Sensor] t=23.6 h=62.9 tank=0% raw=6
+[28305] [Sensor] t=23.6 h=62.9 tank=0% raw=1
+[30305] [Sensor] t=23.6 h=62.8 tank=0% raw=0
+[31302] [MQTT] stack free: Control=2076 Sensor=1588 AI=7304 MQTT=5540 Display=1912
+[32305] [Sensor] t=23.6 h=62.8 tank=0% raw=0
+[34305] [Sensor] t=23.6 h=62.8 tank=0% raw=1
+[36305] [Sensor] t=23.6 h=62.8 tank=0% raw=0
+[38305] [Sensor] t=23.6 h=62.8 tank=0% raw=0

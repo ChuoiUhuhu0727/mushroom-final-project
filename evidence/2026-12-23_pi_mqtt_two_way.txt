@@ -1,0 +1,26 @@
+# REAL board and REAL Raspberry Pi 4 (mushroom-pi), MQTT messages received on the Pi, 2026-12-23 17:25:56
+# mode commands were sent through /api/cmd of the gateway on the Pi, the same call the dashboard buttons use
+2026-12-23T17:25:57+0700 greenhouse/status {"online":true,"up_s":1,"rssi":-42,"reconnects":0,"heap":249228,"stack":{"Control":2076,"Sensor":1588,"AI":7304,"MQTT":5540,"Display":1912}}
+2026-12-23T17:25:58+0700 greenhouse/telemetry {"seq":0,"up":2025,"t":23.6,"h":63.3,"tank":0,"state":"FAULT","mode":"AUTO","mist":0,"fan":0,"ai":"normal","conf":0,"fault":"tank"}
+2026-12-23T17:26:00+0700 greenhouse/telemetry {"seq":1,"up":4026,"t":23.6,"h":63.3,"tank":0,"state":"FAULT","mode":"AUTO","mist":0,"fan":0,"ai":"normal","conf":0,"fault":"tank"}
+2026-12-23T17:26:02+0700 greenhouse/telemetry {"seq":2,"up":6027,"t":23.6,"h":63.3,"tank":0,"state":"FAULT","mode":"AUTO","mist":0,"fan":0,"ai":"normal","conf":0,"fault":"tank"}
+2026-12-23T17:26:04+0700 greenhouse/telemetry {"seq":3,"up":8028,"t":23.6,"h":63.2,"tank":0,"state":"FAULT","mode":"AUTO","mist":0,"fan":0,"ai":"normal","conf":0,"fault":"tank"}
+2026-12-23T17:26:06+0700 greenhouse/telemetry {"seq":4,"up":10029,"t":23.6,"h":63.2,"tank":0,"state":"FAULT","mode":"AUTO","mist":0,"fan":0,"ai":"normal","conf":0,"fault":"tank"}
+2026-12-23T17:26:07+0700 greenhouse/status {"online":true,"up_s":11,"rssi":-41,"reconnects":0,"heap":251040,"stack":{"Control":2076,"Sensor":1588,"AI":7304,"MQTT":5540,"Display":1912}}
+2026-12-23T17:26:08+0700 greenhouse/telemetry {"seq":5,"up":12033,"t":23.6,"h":63.2,"tank":0,"state":"FAULT","mode":"AUTO","mist":0,"fan":0,"ai":"normal","conf":0,"fault":"tank"}
+2026-12-23T17:26:10+0700 greenhouse/telemetry {"seq":6,"up":14034,"t":23.6,"h":63.2,"tank":0,"state":"FAULT","mode":"AUTO","mist":0,"fan":0,"ai":"normal","conf":0,"fault":"tank"}
+2026-12-23T17:26:12+0700 greenhouse/telemetry {"seq":7,"up":16035,"t":23.6,"h":63.1,"tank":0,"state":"FAULT","mode":"AUTO","mist":0,"fan":0,"ai":"normal","conf":0,"fault":"tank"}
+2026-12-23T17:26:14+0700 greenhouse/telemetry {"seq":8,"up":18037,"t":23.6,"h":63.1,"tank":0,"state":"FAULT","mode":"AUTO","mist":0,"fan":0,"ai":"normal","conf":0,"fault":"tank"}
+2026-12-23T17:26:14+0700 greenhouse/cmd {"cmd": "mode", "val": "MANUAL"}
+2026-12-23T17:26:16+0700 greenhouse/telemetry {"seq":9,"up":20039,"t":23.6,"h":63.1,"tank":0,"state":"FAULT","mode":"MANUAL","mist":0,"fan":0,"ai":"normal","conf":0,"fault":"tank"}
+2026-12-23T17:26:17+0700 greenhouse/status {"online":true,"up_s":21,"rssi":-40,"reconnects":0,"heap":251040,"stack":{"Control":2076,"Sensor":1588,"AI":7304,"MQTT":5540,"Display":1912}}
+2026-12-23T17:26:18+0700 greenhouse/telemetry {"seq":10,"up":22043,"t":23.6,"h":63,"tank":0,"state":"FAULT","mode":"MANUAL","mist":0,"fan":0,"ai":"normal","conf":0,"fault":"tank"}
+2026-12-23T17:26:20+0700 greenhouse/telemetry {"seq":11,"up":24044,"t":23.6,"h":63,"tank":0,"state":"FAULT","mode":"MANUAL","mist":0,"fan":0,"ai":"normal","conf":0,"fault":"tank"}
+2026-12-23T17:26:20+0700 greenhouse/cmd {"cmd": "mode", "val": "AUTO"}
+2026-12-23T17:26:22+0700 greenhouse/telemetry {"seq":12,"up":26046,"t":23.6,"h":62.9,"tank":0,"state":"FAULT","mode":"AUTO","mist":0,"fan":0,"ai":"normal","conf":0,"fault":"tank"}
+2026-12-23T17:26:24+0700 greenhouse/telemetry {"seq":13,"up":28047,"t":23.6,"h":62.9,"tank":0,"state":"FAULT","mode":"AUTO","mist":0,"fan":0,"ai":"normal","conf":0,"fault":"tank"}
+2026-12-23T17:26:26+0700 greenhouse/telemetry {"seq":14,"up":30048,"t":23.6,"h":62.9,"tank":0,"state":"FAULT","mode":"AUTO","mist":0,"fan":0,"ai":"normal","conf":0,"fault":"tank"}
+2026-12-23T17:26:27+0700 greenhouse/status {"online":true,"up_s":31,"rssi":-39,"reconnects":0,"heap":251040,"stack":{"Control":2076,"Sensor":1588,"AI":7304,"MQTT":5540,"Display":1912}}
+2026-12-23T17:26:28+0700 greenhouse/telemetry {"seq":15,"up":32052,"t":23.6,"h":62.8,"tank":0,"state":"FAULT","mode":"AUTO","mist":0,"fan":0,"ai":"normal","conf":0,"fault":"tank"}
+2026-12-23T17:26:30+0700 greenhouse/telemetry {"seq":16,"up":34053,"t":23.6,"h":62.8,"tank":0,"state":"FAULT","mode":"AUTO","mist":0,"fan":0,"ai":"normal","conf":0,"fault":"tank"}
+2026-12-23T17:26:32+0700 greenhouse/telemetry {"seq":17,"up":36054,"t":23.6,"h":62.8,"tank":0,"state":"FAULT","mode":"AUTO","mist":0,"fan":0,"ai":"normal","conf":0,"fault":"tank"}

@@ -57,6 +57,14 @@ sudo systemctl restart mosquitto
 cd pi && python3 gateway.py
 ```
 
+To start the gateway at every boot, put the project in `/home/mushroom/mushroom` (or edit the paths in the service file):
+
+```
+sudo cp pi/mushroom-gateway.service /etc/systemd/system/
+sudo systemctl daemon-reload && sudo systemctl enable --now mushroom-gateway
+journalctl -u mushroom-gateway -f                     its log
+```
+
 Open `http://<pi-ip>:5000`. Settings are environment variables: `MQTT_HOST`, `MQTT_PORT`, `DB_PATH`, `WEB_PORT`.
 
 ## 3. Try it on a laptop, without boards

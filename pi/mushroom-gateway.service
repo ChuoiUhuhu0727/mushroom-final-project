@@ -1,0 +1,16 @@
+# Starts the gateway when the Pi boots. Install: see README, section 2.
+[Unit]
+Description=Mushroom grow house gateway
+After=network.target mosquitto.service
+Wants=mosquitto.service
+
+[Service]
+User=mushroom
+WorkingDirectory=/home/mushroom/mushroom/pi
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/usr/bin/python3 gateway.py
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target
