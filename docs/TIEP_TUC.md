@@ -1,0 +1,64 @@
+# Tải về và làm tiếp
+
+Cập nhật 23/12/2026. Xong phần nào thì sửa bảng dưới đây rồi commit.
+
+## Đang ở đâu
+
+| Phần | Tình trạng |
+|---|---|
+| DHT20, LCD, đèn báo, cảm biến nước, nút BOOT | Đã chạy trên board thật |
+| Relay | Đã đóng ngắt đúng, chưa nối máy phun |
+| AI trên ESP32 | Đã chạy trên board thật, nhưng mới train bằng dữ liệu **giả lập** |
+| Wi-Fi, MQTT hai chiều, trang web | Đã chạy với board thật; Mosquitto và gateway đang ở **laptop** |
+| Raspberry Pi | **Chưa chuyển gateway sang.** Bắt buộc cho yêu cầu M1 (hai board trao đổi dữ liệu) |
+| Máy phun, quạt | Chưa nối |
+| Dữ liệu thật, train lại AI, tổng duyệt, report, video | Chưa làm |
+
+Log từ board thật nằm trong `evidence/`.
+
+## Việc tiếp theo
+
+1. Chuyển gateway sang Pi: README mục 2. Sau đó sửa `MQTT_HOST` thành IP của Pi rồi nạp lại board.
+2. Nối máy phun qua relay: [DAU_DAY.md](DAU_DAY.md) bước 5. Cần một sợi cáp USB-A sang USB-C để cắt sợi đỏ.
+   Không cắt cặp dây đỏ đen từ bo xanh ra đầu phun.
+3. Nối quạt qua L298N: [DAU_DAY.md](DAU_DAY.md) bước 6. Chỉnh `FAN_MIN_DUTY` trong `config.h`, 60 đang là số tạm.
+4. Lắp vào hộp, thu dữ liệu thật, train lại AI: README mục 4.
+5. Tổng duyệt demo đúng mạng và nguồn sẽ dùng trên lớp.
+
+## Chuẩn bị máy mới (Windows)
+
+Cài Git, Python 3.12, Node.js, Mosquitto, và PlatformIO (tiện ích trong VS Code). Rồi:
+
+```
+git clone https://github.com/ChuoiUhuhu0727/mushroom-final-project.git
+cd mushroom-final-project
+python -m venv .venv
+.venv\Scripts\pip install -r pi/requirements.txt numpy ziglang
+.venv\Scripts\python ai/simulate.py
+copy esp32\include\secrets.h.example esp32\include\secrets.h
+```
+
+Mở `esp32/include/secrets.h`, điền ba thứ:
+- tên và mật khẩu Wi-Fi 2.4 GHz
+- `MQTT_HOST`: IP của máy chạy Mosquitto (laptop thì xem bằng lệnh `ipconfig`)
+
+File này không lên GitHub, nên **mỗi máy phải tự điền lại**. Nạp board: README mục 1.
+
+## Khi laptop chạy Mosquitto thay Pi
+
+Mosquitto mặc định chỉ nhận kết nối từ chính laptop. Cần:
+1. Thêm hai dòng `listener 1883` và `allow_anonymous true` vào `C:\Program Files\mosquitto\mosquitto.conf`,
+   rồi khởi động lại dịch vụ Mosquitto.
+2. Mở cổng 1883 trên tường lửa Windows, chỉ cho dải mạng đang dùng.
+
+Không có mật khẩu MQTT, nên chỉ dùng trong Wi-Fi riêng của nhóm.
+
+## Lỗi đã gặp
+
+| Hiện tượng | Nguyên nhân, cách xử lý |
+|---|---|
+| Board vào Wi-Fi rồi bị đẩy ra, log ghi `AUTH_EXPIRE` liên tục | Hotspot của laptop đã thử không giữ được board. Hotspot **điện thoại** 2.4 GHz thì chạy tốt. Thấy một lần lúc khởi động là bình thường |
+| Log ghi `broker ... not reachable` | IP máy chạy Mosquitto đã đổi, hoặc tường lửa chặn. Sửa `MQTT_HOST`, nạp lại |
+| `FAULT: water tank is empty` | Cảm biến nước khô hoặc chưa cắm. Đúng thiết kế |
+| FAULT `ai_tank` khi đang phun | Phun mà độ ẩm không tăng: máy chưa phun thật, hết nước, hoặc hộp hở |
+| Board không chạy sau khi cắm điện | Đang giữ nút BOOT lúc cắm. Thả ra rồi nhấn RESET |

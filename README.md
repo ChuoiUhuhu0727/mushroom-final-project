@@ -16,6 +16,8 @@ mist maker, fan, LCD <- ESP32-S3 <--greenhouse/cmd-- Mosquitto <- buttons on the
 | `ai/` | Training data, training, export to `esp32/include/model.h` |
 | `tools/` | `fake_esp32.py` (simulated board), `e2e_test.py` (whole-system test) |
 
+**Continuing the work on another computer?** Start with [docs/TIEP_TUC.md](docs/TIEP_TUC.md) (Vietnamese): current status, next steps, setup, known problems.
+
 ## 1. ESP32-S3 (YoloUNO)
 
 Parts and pins (every wire, step by step, in Vietnamese: [docs/DAU_DAY.md](docs/DAU_DAY.md)).

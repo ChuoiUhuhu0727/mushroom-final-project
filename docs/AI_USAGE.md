@@ -13,3 +13,4 @@
 | 23/12/2026 | Giang | Thử relay trên board thật | Claude thu log và đối chiếu | Đấu relay, nhúng cảm biến nước, nghe tiếng relay |
 | 23/12/2026 | Giang | Thử Wi-Fi qua hotspot laptop (chưa thành công) | Claude mở Mosquitto cho hotspot, đo sóng, sửa cách tự kết nối lại | Bật hotspot, điền mật khẩu Wi-Fi, đồng ý đổi cài đặt laptop |
 | 23/12/2026 | Giang | Kết nối ESP32 thật với MQTT và dashboard trên laptop | Claude nạp code, đổi luật tường lửa, thử lệnh hai chiều, lưu log | Phát Wi-Fi điện thoại, điền mật khẩu, đồng ý đổi tường lửa |
+| 23/12/2026 | Giang | Hướng dẫn tải về và làm tiếp | Claude viết `docs/TIEP_TUC.md`, thử tải về và chạy lại | Yêu cầu đưa lên GitHub |
