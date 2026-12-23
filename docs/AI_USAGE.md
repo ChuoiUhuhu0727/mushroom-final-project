@@ -18,3 +18,4 @@
 | 23/12/2026 | Giang | Nối quạt qua L298N, điều khiển từ web | Claude viết chương trình thử quạt, chỉnh mức thấp nhất, gửi lệnh qua Pi | Đấu dây, đo mức quạt quay được, sửa dây cảm biến nước, xác nhận quạt quay |
 | 23/12/2026 | Giang | Kiểm tra độ ổn định cảm biến nước | Claude đo 1 phút và tính độ dao động | Dán cảm biến vào cốc, để yên |
 | 23/12/2026 | Giang | Bản nháp report `docs/REPORT.md` | Claude viết bản nháp từ log và code, kiểm tra tài liệu tham khảo | Yêu cầu viết. Chưa đọc và sửa, cần cả nhóm làm |
+| 23/12/2026 | Giang | Chương trình thử máy phun `tools/mist_test` | Claude viết và nạp | Làm lại mạch phun sương, đấu relay. Chưa thử xong |

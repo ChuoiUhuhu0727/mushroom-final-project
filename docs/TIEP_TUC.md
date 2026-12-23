@@ -7,12 +7,12 @@ Cập nhật 23/12/2026. Xong phần nào thì sửa bảng dưới đây rồi 
 | Phần | Tình trạng |
 |---|---|
 | DHT20, LCD, đèn báo, cảm biến nước, nút BOOT | Đã chạy trên board thật |
-| Relay | Đã đóng ngắt đúng, chưa nối máy phun |
+| Relay | Đã đóng ngắt đúng khi chưa có máy phun |
 | AI trên ESP32 | Đã chạy trên board thật, nhưng mới train bằng dữ liệu **giả lập** |
 | Wi-Fi, MQTT hai chiều | Đã chạy giữa YoloUNO thật và **Raspberry Pi thật** |
 | Raspberry Pi: Mosquitto, database, trang web | Đã chạy, tự bật khi Pi có điện, board tự nối lại sau khi Pi khởi động lại |
 | Quạt qua L298N | Đã quay thật bằng lệnh từ web; đo được mức thấp nhất là 60% |
-| Máy phun | Chưa nối, đang thiếu cáp để cắt |
+| Máy phun | Giang đã làm lại mạch, **chưa thử được qua relay**: chương trình thử đã nạp nhưng board chưa nhận lần nhấn BOOT nào |
 | Report | Có bản nháp [REPORT.md](REPORT.md). Chỗ `[...]` cần nhóm điền, mỗi người viết lại phần mình |
 | Dữ liệu thật, train lại AI, tổng duyệt, video | Chưa làm |
 
@@ -21,7 +21,9 @@ Log từ board thật nằm trong `evidence/`.
 ## Việc tiếp theo
 
 1. Mỗi lần đổi Wi-Fi, IP của Pi có thể đổi: xem IP mới, sửa `MQTT_HOST` rồi nạp lại board.
-2. Nối máy phun qua relay: [DAU_DAY.md](DAU_DAY.md) bước 5. Cần một sợi cáp USB-A sang USB-C để cắt sợi đỏ.
+2. Thử máy phun qua relay. Đấu dây: [DAU_DAY.md](DAU_DAY.md) bước 5.
+   Nạp chương trình thử: `cd tools/mist_test`, `pio run -t upload`, rồi nhấn BOOT trên YoloUNO. Máy phải phun 10 giây, nghỉ 10 giây, 3 lần.
+   Thử xong **nạp lại bản chính** trong `esp32/`, vì chương trình thử không kiểm tra bình cạn và không có Wi-Fi.
    Không cắt cặp dây đỏ đen từ bo xanh ra đầu phun.
 3. Dán chặt cảm biến nước vào thành bình. Để yên thì ổn định (raw 2042–2118 trong 1 phút, giảm dần chậm); cầm tay thì số nhảy mạnh.
 4. Lắp vào hộp, thu dữ liệu thật, train lại AI: README mục 4.

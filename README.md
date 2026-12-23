@@ -14,7 +14,7 @@ mist maker, fan, LCD <- ESP32-S3 <--greenhouse/cmd-- Mosquitto <- buttons on the
 | `esp32/` | Firmware (PlatformIO). Rules in `include/fsm.h`, settings in `include/config.h` |
 | `pi/` | Gateway: MQTT, logger, analytics and watchdog threads, Flask dashboard |
 | `ai/` | Training data, training, export to `esp32/include/model.h` |
-| `tools/` | `fake_esp32.py` (simulated board), `e2e_test.py` (whole-system test) |
+| `tools/` | `fake_esp32.py` (simulated board), `e2e_test.py` (whole-system test), `mist_test/` (test program for the humidifier relay) |
 
 **Continuing the work on another computer?** Start with [docs/TIEP_TUC.md](docs/TIEP_TUC.md) (Vietnamese): current status, next steps, setup, known problems.
 
