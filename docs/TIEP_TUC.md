@@ -13,7 +13,8 @@ Cập nhật 23/12/2026. Xong phần nào thì sửa bảng dưới đây rồi 
 | Raspberry Pi: Mosquitto, database, trang web | Đã chạy, tự bật khi Pi có điện, board tự nối lại sau khi Pi khởi động lại |
 | Quạt qua L298N | Đã quay thật bằng lệnh từ web; đo được mức thấp nhất là 60% |
 | Máy phun | Chưa nối, đang thiếu cáp để cắt |
-| Dữ liệu thật, train lại AI, tổng duyệt, report, video | Chưa làm |
+| Report | Có bản nháp [REPORT.md](REPORT.md). Chỗ `[...]` cần nhóm điền, mỗi người viết lại phần mình |
+| Dữ liệu thật, train lại AI, tổng duyệt, video | Chưa làm |
 
 Log từ board thật nằm trong `evidence/`.
 

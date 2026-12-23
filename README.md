@@ -18,6 +18,8 @@ mist maker, fan, LCD <- ESP32-S3 <--greenhouse/cmd-- Mosquitto <- buttons on the
 
 **Continuing the work on another computer?** Start with [docs/TIEP_TUC.md](docs/TIEP_TUC.md) (Vietnamese): current status, next steps, setup, known problems.
 
+Report (draft): [docs/REPORT.md](docs/REPORT.md). Logs from the real boards: `evidence/`.
+
 ## 1. ESP32-S3 (YoloUNO)
 
 Parts and pins (every wire, step by step, in Vietnamese: [docs/DAU_DAY.md](docs/DAU_DAY.md)).
