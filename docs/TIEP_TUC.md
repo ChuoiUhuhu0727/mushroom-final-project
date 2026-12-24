@@ -1,6 +1,6 @@
 # Tải về và làm tiếp
 
-Cập nhật 23/12/2026. Xong phần nào thì sửa bảng dưới đây rồi commit.
+Cập nhật 24/12/2026. Xong phần nào thì sửa bảng dưới đây rồi commit.
 
 ## Đang ở đâu
 
@@ -11,8 +11,9 @@ Cập nhật 23/12/2026. Xong phần nào thì sửa bảng dưới đây rồi 
 | AI trên ESP32 | Đã chạy trên board thật, nhưng mới train bằng dữ liệu **giả lập** |
 | Wi-Fi, MQTT hai chiều | Đã chạy giữa YoloUNO thật và **Raspberry Pi thật** |
 | Raspberry Pi: Mosquitto, database, trang web | Đã chạy, tự bật khi Pi có điện, board tự nối lại sau khi Pi khởi động lại |
-| Quạt qua L298N | Đã quay thật bằng lệnh từ web; đo được mức thấp nhất là 60% |
-| Máy phun | Giang đã làm lại mạch, **chưa thử được qua relay**: chương trình thử đã nạp nhưng board chưa nhận lần nhấn BOOT nào |
+| Quạt qua L298N | Ngày 23/12 đã quay bằng lệnh từ web, mức thấp nhất 60%. **Ngày 24/12, sau khi gắn lại dây, board nhận lệnh nhưng quạt không quay**: đang tìm lỗi |
+| Máy phun | Relay nhận lệnh, nhưng phun 60 giây độ ẩm không tăng và AI báo `ai_tank`. **Chưa xác nhận có ra sương** |
+| Hộp mica | Có bản vẽ trong `box/` (dán, đáy 5 mm, còn lại 3 mm). Chưa đo đối chiếu linh kiện thật, chưa cắt |
 | Report | Có bản nháp [REPORT.md](REPORT.md). Chỗ `[...]` cần nhóm điền, mỗi người viết lại phần mình |
 | Dữ liệu thật, train lại AI, tổng duyệt, video | Chưa làm |
 
@@ -21,7 +22,8 @@ Log từ board thật nằm trong `evidence/`.
 ## Việc tiếp theo
 
 1. Mỗi lần đổi Wi-Fi, IP của Pi có thể đổi: xem IP mới, sửa `MQTT_HOST` rồi nạp lại board.
-2. Thử máy phun qua relay. Đấu dây: [DAU_DAY.md](DAU_DAY.md) bước 5.
+2. Tìm lỗi quạt: nối thẳng quạt vào 5V và GND. Quay thì lỗi ở L298N (jumper `ENA`, `IN1` → D4, `IN2` → GND, nguồn), không quay thì lỗi ở quạt.
+   Thử máy phun qua relay. Đấu dây: [DAU_DAY.md](DAU_DAY.md) bước 5.
    Nạp chương trình thử: `cd tools/mist_test`, `pio run -t upload`, rồi nhấn BOOT trên YoloUNO. Máy phải phun 10 giây, nghỉ 10 giây, 3 lần.
    Thử xong **nạp lại bản chính** trong `esp32/`, vì chương trình thử không kiểm tra bình cạn và không có Wi-Fi.
    Không cắt cặp dây đỏ đen từ bo xanh ra đầu phun.
