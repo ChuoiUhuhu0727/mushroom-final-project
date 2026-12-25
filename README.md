@@ -8,7 +8,7 @@ A small grow house for oyster mushrooms. It keeps the air humid by itself, and i
 
 ![The mist maker working in the real grow house](docs/images/mist-demo.webp)
 
-*The real system while misting, 24 Dec 2026.*
+*The real system while misting, 24 Dec 2026. Look above the cup: the mist rises there.*
 
 ## What it does
 
@@ -24,20 +24,14 @@ A small grow house for oyster mushrooms. It keeps the air humid by itself, and i
 
 ## State machine
 
-```mermaid
-stateDiagram-v2
-  [*] --> IDLE
-  IDLE --> MISTING: below 80 % or AI need_mist
-  MISTING --> IDLE: 88 % reached or 60 s passed
-  IDLE --> VENTING: above 92 % or 30 °C, or AI need_vent
-  VENTING --> IDLE: below 88 % and 29 °C, or 120 s passed
-  IDLE --> FAULT
-  MISTING --> FAULT
-  VENTING --> FAULT
-  FAULT --> IDLE: cause gone for 10 s
-```
+| State | Starts when | Ends when |
+|---|---|---|
+| **IDLE** (green) | nothing to do | another state is needed |
+| **MISTING** (blue) | humidity below 80 %, or the AI says `need_mist` | humidity reaches 88 %, or 60 s passed; then it rests for 30 s |
+| **VENTING** (yellow) | above 92 % or 30 °C, or the AI says `need_vent` | below 88 % and 29 °C, or 120 s passed |
+| **FAULT** (red) | the sensor fails, the water is low, or the AI says `tank_empty` twice in a row | the cause is gone for 10 s; an AI fault also needs a button press or a reset command |
 
-**FAULT** turns the mist and the fan off. It starts when the sensor fails, the water is low, or the AI says `tank_empty` twice in a row. An AI fault also needs a button press or a reset command.
+FAULT can start from every state. It turns the mist and the fan off. The colour is the colour of the NeoPixel light.
 
 ## Results on the real board
 
@@ -51,7 +45,7 @@ stateDiagram-v2
 | 2 s sensor period while Wi-Fi reconnects | 1999–2001 ms |
 | Time for one AI answer | about 0.13 ms |
 
-The logs are in [`evidence/`](evidence/).
+The first number comes from our demo video. The logs for the others are in [`evidence/`](evidence/).
 
 ## Firmware
 

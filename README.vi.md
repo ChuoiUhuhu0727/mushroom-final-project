@@ -8,7 +8,7 @@ Nhà trồng nấm bào ngư cỡ nhỏ. Hệ thống tự giữ ẩm, **tự nh
 
 ![Máy phun sương đang chạy trong nhà nấm thật](docs/images/mist-demo.webp)
 
-*Hệ thống thật khi đang phun, 24/12/2026.*
+*Hệ thống thật khi đang phun, 24/12/2026. Nhìn phía trên cốc nước: sương bay lên ở đó.*
 
 ## Hệ thống làm gì
 
@@ -24,20 +24,14 @@ Nhà trồng nấm bào ngư cỡ nhỏ. Hệ thống tự giữ ẩm, **tự nh
 
 ## State machine
 
-```mermaid
-stateDiagram-v2
-  [*] --> IDLE
-  IDLE --> MISTING: dưới 80 % hoặc AI báo need_mist
-  MISTING --> IDLE: đạt 88 % hoặc đủ 60 s
-  IDLE --> VENTING: trên 92 % hoặc 30 °C, hoặc AI báo need_vent
-  VENTING --> IDLE: dưới 88 % và 29 °C, hoặc đủ 120 s
-  IDLE --> FAULT
-  MISTING --> FAULT
-  VENTING --> FAULT
-  FAULT --> IDLE: hết lỗi trong 10 s
-```
+| State | Bắt đầu khi | Kết thúc khi |
+|---|---|---|
+| **IDLE** (xanh lá) | không có gì phải làm | cần chuyển sang state khác |
+| **MISTING** (xanh dương) | độ ẩm dưới 80 %, hoặc AI báo `need_mist` | độ ẩm đạt 88 %, hoặc đủ 60 s; sau đó nghỉ 30 s |
+| **VENTING** (vàng) | trên 92 % hoặc 30 °C, hoặc AI báo `need_vent` | dưới 88 % và 29 °C, hoặc đủ 120 s |
+| **FAULT** (đỏ) | cảm biến hỏng, sắp hết nước, hoặc AI báo `tank_empty` hai lần liên tiếp | hết lỗi trong 10 s; lỗi do AI báo còn cần nhấn nút hoặc gửi lệnh reset |
 
-**FAULT** tắt cả máy phun và quạt. Hệ thống vào FAULT khi cảm biến hỏng, sắp hết nước, hoặc AI báo `tank_empty` hai lần liên tiếp. Lỗi do AI báo còn cần người nhấn nút hoặc gửi lệnh reset.
+State nào cũng có thể chuyển sang FAULT. FAULT tắt cả máy phun và quạt. Màu trong ngoặc là màu đèn NeoPixel.
 
 ## Kết quả trên board thật
 
@@ -53,7 +47,7 @@ stateDiagram-v2
 | Chu kỳ cảm biến 2 s khi Wi-Fi đang kết nối lại | 1999–2001 ms |
 | Thời gian AI trả lời một lần | khoảng 0,13 ms |
 
-Log nằm trong [`evidence/`](evidence/).
+Số đầu tiên lấy từ video demo. Log của các số còn lại nằm trong [`evidence/`](evidence/).
 
 ## Firmware
 
