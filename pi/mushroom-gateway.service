@@ -1,4 +1,4 @@
-# Starts the gateway when the Pi boots. Install: see README, section 2.
+# Starts the gateway when the Pi boots. Install: see docs/SETUP.md, section 2.
 [Unit]
 Description=Mushroom grow house gateway
 After=network.target mosquitto.service

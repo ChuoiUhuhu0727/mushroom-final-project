@@ -1,21 +1,15 @@
-# Smart Mushroom Grow House
+# Design
 
-**ENG 318 Embedded Systems, Final Project Report, Fall 2026. DRAFT of 23/12/2026.**
-Instructor: Dr. Le Trong Nhan. Team: `[team ID]`. Members: `[names and student IDs, only in the final PDF]`.
+How the system works, and why we built it this way. Numbers come from the logs in [`evidence/`](../evidence/). Results from **simulated** data are always marked.
 
-> Draft notes for the team
-> - `[...]` marks something a team member must fill in. Every member checks and rewrites the part they are responsible for.
-> - Numbers come from the files named next to them. Results from **simulated** data or a **simulated** board are always marked.
-> - Before submission: follow the course report template, add photos, export as `CourseCode_TeamID_FinalProject.pdf`.
-
-## 1. Introduction
+## 1. Problem and features
 
 ### 1.1 Problem
 Oyster mushrooms need humid air around the clock. A study of *Pleurotus ostreatus* found the best fruit body shape above 80 % relative humidity, and poor shape when CO2 is too high [1], so both misting and fresh air matter. We chose 80-90 % as our target. Doing this by hand means checking day and night. A simple timer cannot tell that the tank is empty or that the door was left open.
 
 ### 1.2 Proposed features
 
-| # | Feature | Elements |
+| # | Feature | Course elements |
 |---|---|---|
 | F1 | Measure temperature, humidity and water level; show them on an LCD | E06, E07 |
 | F2 | Mist and ventilate automatically with a state machine | E01, E02, E03 |
@@ -24,17 +18,6 @@ Oyster mushrooms need humid air around the clock. A study of *Pleurotus ostreatu
 | F5 | Send data to the Raspberry Pi and accept commands | E09 |
 | F6 | Store history, show statistics, predict the next misting | E12, E13 |
 | F7 | Web dashboard with live state, history and control | E14 |
-
-### 1.3 Minimum requirements
-
-| Code | How it is met | Evidence |
-|---|---|---|
-| M1 | YoloUNO is the real-time node, Raspberry Pi 4 the gateway; they exchange data | `pi_board_log`, `pi_mqtt_two_way` |
-| M2 | Five FreeRTOS tasks | `esp32/src/main.cpp` |
-| M3 | MQTT over Wi-Fi | `pi_mqtt_two_way` |
-| M4 | A neural network runs in the AI task on the ESP32-S3 | `ai_tank_empty_no_mist` |
-
-Evidence files are in `evidence/` and their names start with `2026-12-23_`.
 
 ## 2. System design
 
@@ -68,11 +51,11 @@ The ESP32-S3 makes every control decision itself. The Pi stores, analyses and di
 |---|---|
 | DHT20, LCD 16x2 | I2C, SDA GPIO11, SCL GPIO12, LCD at 0x21 |
 | WS-V1 water sensor | GPIO1 (ADC1, because ADC2 does not work with Wi-Fi), powered from 3.3 V |
-| 5 V relay, active high | GPIO6; made to switch the 5 V supply of a USB humidifier **(humidifier not connected yet)** |
+| 5 V relay, active high | GPIO6; switches the 5 V supply of the USB humidifier |
 | 5 V fan through an L298N | GPIO7, PWM 500 Hz |
 | BOOT button, NeoPixel | GPIO0, GPIO45, both on the board |
 
-`[photo of the complete circuit]`
+Pins, power and photos: [hardware/](../hardware/).
 
 ### 2.3 FreeRTOS tasks
 
@@ -138,8 +121,6 @@ Four threads do the work and Flask runs in the main thread:
 - The prediction looks for a repeating pattern in the intervals between mistings, and uses a moving average if there is none.
 - The dashboard draws its own charts, so it works without internet. A systemd service starts the gateway at boot.
 
-`[screenshot of the dashboard]`
-
 ### 3.3 TinyML
 - **Input:** seven features of the last 60 s: humidity now, its mean and slope, temperature and its slope, share of time misting, humidity change since misting began.
 - **Network:** 7 -> 16 -> 4, ReLU and softmax, trained in Python. The inference function is our own C++ code, without a TinyML library.
@@ -162,6 +143,9 @@ Why not if-else? The network does not see the water gauge. It notices that *mist
 | ESP32 to Pi | 18 messages in a row, none missing | `pi_mqtt_two_way` |
 | Pi to ESP32 | mode commands executed | `pi_board_log` |
 | Fan from the gateway | 100, 50, 1, 0 % accepted; the fan was seen turning | `fan_from_web` |
+| Real misting cycle | humidity rose from 70.7 % to 83.9 %, then back to IDLE | demo video, 24 Dec 2026 |
+| Misting without effect, second run | AI stopped the system after 108 s: it was less than 70 % sure during the first misting | `reassembled_check` |
+| Prediction of the next misting | 214 s too early, then 95 s too late; two values cannot prove accuracy | demo video, 24 Dec 2026 |
 | Pi rebooted while running | board reconnected 24 s after losing the broker; the sensor period stayed 1999-2001 ms | `pi_reboot_reconnect` |
 | Laptop hotspot as access point | **failed**, it kept dropping the board; a phone hotspot works | `wifi_laptop_hotspot_drops` |
 
@@ -175,9 +159,9 @@ The relay test above ended at the 60 s limit, not by the AI: detection can need 
 | Sensor | 4096 | 1588 |
 | AI | 8192 | 5656 |
 | MQTT | 8192 | 5540 |
-| Display | 4096 | 1912 |
+| Display | 4096 | 1768 |
 
-One AI inference takes about 0.13 ms, at most 0.18 ms in our logs. `[not measured yet: CPU load, command latency]`
+One AI inference takes about 0.13 ms, at most 0.18 ms in our logs. CPU load and command latency are not measured yet.
 
 ### 4.3 AI accuracy: simulated data only
 
@@ -189,70 +173,41 @@ One AI inference takes about 0.13 ms, at most 0.18 ms in our logs. `[not measure
 - Training and test data are split by session, not by row. The C++ and Python versions give the same result on 1000 windows.
 - With confidence of at least 0.7 the accuracy is 92.8 %, on 83.8 % of the examples.
 - `tank_empty` has a precision of only 65.0 %, so one answer is not enough to stop; the state machine asks for two in a row.
-- **The accuracy in a real grow house is not known yet.** `[retrain and test with real data]`
+- **The accuracy in a real grow house is not known yet.**
 
 ### 4.4 Software tests
 
 | Test | Result |
 |---|---|
-| Gateway unit tests, run on the Pi | 8 of 8 |
+| Gateway unit tests, on a laptop with the photo AI | 10 of 10 |
+| Gateway unit tests, run on the Pi before the photo AI was added | 8 of 8 |
 | Gateway with a **simulated** board, run on the Pi | 17 of 17 checks |
 | State machine and closed loop, on a laptop | 67 of 67 checks |
 | Chosen AI situations | 15 of 15 |
+| Real board logs replayed in the simulation of `tools/sim_unplug.py` | 21 of 21 results the same |
 
 ### 4.5 Not tested yet
-- Real misting, and so the complete humidity control loop.
-- Unplugging the DHT20 while running; automatic ventilation on the real board.
-- The prediction error on real mistings.
+- Unplugging the DHT20 on the real board. In simulation, misting stops within 6 s.
+- Automatic ventilation on the real board.
+- The photo AI on the Raspberry Pi. It was tested on a laptop.
+- The prediction error over many mistings, and a long run with real mushrooms.
 
 ## 5. Conclusion
 
-**Achieved.** Both boards work together: sensing, state machine, AI, two-way MQTT, database and dashboard run on the real hardware, and the system recovers by itself after a Pi reboot.
+**Achieved.** Both boards work together: sensing, misting, state machine, AI, two-way MQTT, database and dashboard run on the real hardware. The system recovers by itself after a Pi reboot, and it stops when misting has no effect.
 
-**Limitations.** The humidifier is not connected yet. The AI has learned only from simulated data. MQTT has no password, so it must stay in a private network. The Pi address is fixed in the firmware.
+**Limitations.** The AI has learned only from simulated data. MQTT has no password, so it must stay in a private network. The Pi address is fixed in the firmware.
 
-**Future work.** Connect the humidifier, record real sessions (normal, empty tank, open door), retrain, and add MQTT login and automatic discovery of the Pi.
+**Future work.** Record real sessions (normal, empty tank, open door), retrain, and add MQTT login and automatic discovery of the Pi.
 
-## 6. Source code guide
+## Sources
 
-Code: https://github.com/ChuoiUhuhu0727/mushroom-final-project
+- `find_period`, `predict_next`, the task and semaphore helpers and the dashboard idea come from our LAB4.
+- Libraries: DHT20 (Rob Tillaart), LiquidCrystal_I2C, PubSubClient, ArduinoJson, Adafruit NeoPixel, Flask, paho-mqtt, NumPy, ONNX Runtime, Pillow.
+- Photo AI model: MobileNetV2 (`mobilenetv2-12.onnx`) from the ONNX Model Zoo, github.com/onnx/models.
+- **Claude (Anthropic) wrote the first version of all the code, the tests and these documents**, and helped to flash, debug and measure. Team members chose the topic, the main idea and the parts, did the wiring, and carried out and observed the hardware tests. The dated list is in [AI_USAGE.md](AI_USAGE.md).
 
-`README.md` explains how to install, configure and run both boards. Wiring is in `docs/DAU_DAY.md` (Vietnamese). Demo video: `[link]`.
-
-## Appendix A. Self-assessment
-
-"Shown" means there is evidence from the real hardware. Points are the maximum of each element, not a claim of the final score.
-
-| Code | Max | Status | Still missing |
-|---|---|---|---|
-| E01 | 1.0 | Shown | |
-| E02 | 1.0 | Shown | |
-| E03 | 1.0 | Partly shown | automatic VENTING on the real board |
-| E05 | 1.0 | Partly shown | unplugging the DHT20 |
-| E06 | 0.5 | Shown | photo |
-| E07 | 0.5 | Shown | photo or video |
-| E09 | 1.0 | Shown | |
-| E12 | 1.0 | Shown | |
-| E13 | 1.0 | Partly shown | prediction and its error on real mistings |
-| E14 | 1.0 | Shown | screenshot |
-| E16 | 1.5 | Shown | accuracy on real data |
-| **Total** | **10.5** | capped at 8 | |
-
-## Appendix B. Task allocation
-
-| Member | Part | Work done | Share |
-|---|---|---|---|
-| `[name]` | A. ESP32 firmware | `[fill in]` | `[ ]` |
-| `[name]` | B. Raspberry Pi gateway | `[fill in]` | `[ ]` |
-| `[name]` | C. AI, measurements, report | `[fill in]` | `[ ]` |
-
-## Appendix C. Reused work and use of AI tools
-
-- `find_period`, `predict_next`, the task and semaphore helpers and the dashboard idea come from our LAB4. `[state the use of AI in LAB4]`
-- Libraries: DHT20 (Rob Tillaart), LiquidCrystal_I2C, PubSubClient, ArduinoJson, Adafruit NeoPixel, Flask, paho-mqtt, NumPy.
-- **Claude (Anthropic) wrote the first version of all the code, the tests and this draft**, and helped to flash, debug and measure. Team members chose the topic, the main idea and the parts, did the wiring, and carried out and observed the hardware tests. The dated list is in `docs/AI_USAGE.md`. `[each member: what you checked, changed and can explain]`
-
-## References
+### References
 
 1. K.-Y. Jang et al., "Characterization of Fruitbody Morphology on Various Environmental Conditions in *Pleurotus ostreatus*", *Mycobiology*, vol. 31, no. 3, p. 145, 2003. https://doi.org/10.4489/myco.2003.31.3.145
 2. A. Banks and R. Gupta (eds.), *MQTT Version 3.1.1*, OASIS Standard, 2014. https://docs.oasis-open.org/mqtt/mqtt/v3.1.1/os/mqtt-v3.1.1-os.html

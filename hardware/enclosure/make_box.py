@@ -2,7 +2,7 @@
 
 Wet room for the mushrooms on the left, dry room for the boards on the right.
 Base 5 mm, every other plate 3 mm. The walls stand on the base; the lids lie loose on top.
-Run: .venv/Scripts/python box/make_box.py
+Run: .venv/Scripts/python hardware/enclosure/make_box.py
 Sizes in mm. x = left to right, y = front to back, z = up. Heights of holes are from the floor.
 """
 from pathlib import Path
@@ -171,12 +171,12 @@ def picture():
     for x, y, z, w, d, h, t, c in PARTS3D:
         ax.bar3d(x, y, z, w, d, h, color=c, alpha=.45); ax.text(x + w / 2, y, z + h + 6, t, fontsize=11, ha="center", weight="bold")
     ax.set_xlim(0, L); ax.set_ylim(0, D); ax.set_zlim(0, H); ax.set_box_aspect((L, D, H)); ax.view_init(22, -68); ax.set_axis_off()
-    fig.tight_layout(); fig.savefig(OUT / "hop_lap_xong.png", dpi=90); plt.close(fig)
+    fig.tight_layout(); fig.savefig(OUT / "assembled.png", dpi=90); plt.close(fig)
 
 
 print("outside size", L, D, H)
 check()
-with PdfPages(OUT / "ban_ve_co_ten_tam.pdf") as pdf:
-    write(["5 DAY (5mm)"], SHEET5, "cat_mica_5mm_day", pdf)
-    write([n for n in [*P, *SMALL] if n != "5 DAY (5mm)"], SHEET3, "cat_mica_3mm", pdf)
+with PdfPages(OUT / "labelled_plates.pdf") as pdf:
+    write(["5 DAY (5mm)"], SHEET5, "cut_5mm_base", pdf)
+    write([n for n in [*P, *SMALL] if n != "5 DAY (5mm)"], SHEET3, "cut_3mm", pdf)
 picture()

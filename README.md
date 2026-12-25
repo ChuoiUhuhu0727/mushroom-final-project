@@ -1,120 +1,139 @@
 # Smart Mushroom Grow House
 
-ENG 318 Embedded Systems final project, Fulbright University Vietnam.
-Oyster mushrooms need 80-90 % humidity day and night. The system measures, mists,
-ventilates, and shows everything on a web page.
+**English** | [Tiếng Việt](README.vi.md)
 
-```
-DHT20, tank level -> ESP32-S3 (5 FreeRTOS tasks) --greenhouse/telemetry--> Mosquitto -> gateway.py -> SQLite, web
-mist maker, fan, LCD <- ESP32-S3 <--greenhouse/cmd-- Mosquitto <- buttons on the web page
+A small grow house for oyster mushrooms. It keeps the air humid by itself, and it **notices when misting does not work**, then stops safely.
+
+`ESP32-S3` `FreeRTOS` `TinyML` `MQTT` `Raspberry Pi 4` `Flask`
+
+![The mist maker working in the real grow house](docs/images/mist-demo.webp)
+
+*The real system while misting, 24 Dec 2026.*
+
+## What it does
+
+- **Measures** temperature, humidity and water level every 2 s.
+- **Controls** the mist maker and the fan with a state machine. Target humidity: 80–90 %.
+- **Checks the result.** A small neural network on the ESP32-S3 looks at the last 60 s. If the mist is on but the humidity does not rise, the system stops.
+- **Works without a network.** The ESP32-S3 makes every control decision. The Raspberry Pi only stores, predicts and shows.
+- **Shows** live values, history and control buttons on a web page.
+
+## System block diagram
+
+![System block diagram](docs/images/block-diagram.en.png)
+
+## State machine
+
+```mermaid
+stateDiagram-v2
+  [*] --> IDLE
+  IDLE --> MISTING: below 80 % or AI need_mist
+  MISTING --> IDLE: 88 % reached or 60 s passed
+  IDLE --> VENTING: above 92 % or 30 °C, or AI need_vent
+  VENTING --> IDLE: below 88 % and 29 °C, or 120 s passed
+  IDLE --> FAULT
+  MISTING --> FAULT
+  VENTING --> FAULT
+  FAULT --> IDLE: cause gone for 10 s
 ```
 
-| Folder | Content |
+**FAULT** turns the mist and the fan off. It starts when the sensor fails, the water is low, or the AI says `tank_empty` twice in a row. An AI fault also needs a button press or a reset command.
+
+## Results on the real board
+
+![Humidity after the mist starts: it rises when the mist maker works and stays flat when it is not connected](docs/images/mist-vs-no-mist.png)
+
+| What we measured | Result |
 |---|---|
-| `esp32/` | Firmware (PlatformIO). Rules in `include/fsm.h`, settings in `include/config.h` |
-| `pi/` | Gateway: MQTT, logger, analytics and watchdog threads, Flask dashboard |
-| `ai/` | Training data, training, export to `esp32/include/model.h` |
-| `tools/` | `fake_esp32.py` (simulated board), `e2e_test.py` (whole-system test), `mist_test/` (test program for the humidifier relay) |
-| `box/` | Laser-cut acrylic box: `make_box.py` draws and checks it, `.dxf` files are for cutting (needs `pip install ezdxf shapely matplotlib`) |
+| Humidity in one misting cycle | 70.7 % to 83.9 % |
+| Time to notice that misting has no effect | 52 s and 108 s, in two runs |
+| Time to reconnect after the Pi restarts | 24 s |
+| 2 s sensor period while Wi-Fi reconnects | 1999–2001 ms |
+| Time for one AI answer | about 0.13 ms |
 
-**Continuing the work on another computer?** Start with [docs/TIEP_TUC.md](docs/TIEP_TUC.md) (Vietnamese): current status, next steps, setup, known problems.
+The logs are in [`evidence/`](evidence/).
 
-Report (draft): [docs/REPORT.md](docs/REPORT.md). Logs from the real boards: `evidence/`.
+## Firmware
 
-## 1. ESP32-S3 (YoloUNO)
+Five FreeRTOS tasks. Only the Control task may switch the mist maker and the fan.
 
-Parts and pins (every wire, step by step, in Vietnamese: [docs/DAU_DAY.md](docs/DAU_DAY.md)).
-Unplug the power first; all GPIO are 3.3 V.
+| Task | Job | Priority | Runs |
+|---|---|---|---|
+| Control | State machine, relay, fan | 4 (highest) | on an event, or every 500 ms |
+| Sensor | DHT20, water level, button | 3 | every 2 s; button every 20 ms |
+| AI | Classify the last 60 s | 2 | every 10 s |
+| MQTT | Wi-Fi, data, commands | 2 | every 50 ms |
+| Display | LCD and NeoPixel | 1 (lowest) | on a change, or every 500 ms |
 
-| Part | Connected to | Used for |
+Why these choices? See [docs/DESIGN.md](docs/DESIGN.md).
+
+## Hardware
+
+| Part | YoloUNO pin | Note |
 |---|---|---|
-| DHT20 | I2C port: SDA GPIO11, SCL GPIO12 | temperature, humidity |
-| LCD 16x2 (I2C) | the same I2C bus | local display |
-| WS-V1 water sensor | S to A0 (GPIO1), + to **3.3 V** | water level, analog |
-| 1-channel 5 V relay, active HIGH | IN to D3 (GPIO6) | switches the humidifier supply |
-| USB-C humidifier, 5 V | relay COM and NO, own USB charger | misting |
-| L298N | IN1 to D4 (GPIO7), IN2 to GND | drives the fan with PWM |
-| Fan 3010, 5 V | L298N OUT1, OUT2 | ventilation |
-| BOOT button on the YoloUNO | GPIO0, nothing to wire | AUTO/MANUAL, fault reset |
-| Raspberry Pi 4 | Wi-Fi | MQTT broker, database, dashboard |
+| DHT20, LCD 16x2 | SDA GPIO11, SCL GPIO12 | one shared I2C bus |
+| WS-V1 water sensor | GPIO1 (ADC1) | power it from **3.3 V** |
+| Relay for the mist maker | GPIO6 | the mist maker has its own 5 V charger |
+| L298N for the 5 V fan | GPIO7 | PWM, 500 Hz |
+| BOOT button, NeoPixel | GPIO0, GPIO45 | already on the board |
 
-1. Copy `esp32/include/secrets.h.example` to `secrets.h`; fill in the 2.4 GHz Wi-Fi and the broker IP.
-2. `config.h` holds the calibration of our own water sensor. For another sensor: read `raw` in the serial log, dry and full, and put the two
-   numbers in `TANK_RAW_EMPTY` and `TANK_RAW_FULL` in `include/config.h`.
-3. Build, upload, and watch the log:
+Wiring, power and the acrylic box: [hardware/](hardware/).
 
+## Quick start
+
+**Without any hardware.** You need Python 3 and a running Mosquitto broker. A simulated board sends the data.
+
+```bash
+pip install -r pi/requirements.txt
+python pi/gateway.py            # terminal 1, then open http://localhost:5000
+python tools/fake_esp32.py      # terminal 2
 ```
+
+**With the real board.** Copy `esp32/include/secrets.h.example` to `secrets.h`. Fill in your Wi-Fi and the address of the broker. Then:
+
+```bash
 cd esp32
 pio run -t upload
 pio device monitor
 ```
 
-NeoPixel: green IDLE, blue MISTING, yellow VENTING, red FAULT.
+Raspberry Pi setup, calibration, AI training and common problems: [docs/SETUP.md](docs/SETUP.md).
 
-## 2. Raspberry Pi 4
+## Web dashboard
 
-```
-sudo apt install mosquitto mosquitto-clients python3-flask python3-paho-mqtt
-sudo cp pi/mosquitto-greenhouse.conf /etc/mosquitto/conf.d/greenhouse.conf
-sudo systemctl restart mosquitto
-cd pi && python3 gateway.py
-```
+![Web dashboard with simulated data](docs/images/dashboard.png)
 
-To start the gateway at every boot, put the project in `/home/mushroom/mushroom` (or edit the paths in the service file):
+*Screenshot with simulated data.*
 
-```
-sudo cp pi/mushroom-gateway.service /etc/systemd/system/
-sudo systemctl daemon-reload && sudo systemctl enable --now mushroom-gateway
-journalctl -u mushroom-gateway -f                     its log
+## Tests
+
+```bash
+python -m unittest discover -s pi/tests   # gateway: 10 tests
+python ai/test_model.py                   # state machine and AI
+python tools/e2e_test.py                  # broker, gateway and simulated board
+python tools/sim_unplug.py                # what happens when the sensor is unplugged
 ```
 
-Open `http://<pi-ip>:5000`. Settings are environment variables: `MQTT_HOST`, `MQTT_PORT`, `DB_PATH`, `WEB_PORT`.
-
-## 3. Try it on a laptop, without boards
-
-Needs Python 3 and a running Mosquitto.
+## Repository
 
 ```
-python -m venv .venv
-.venv\Scripts\pip install -r pi/requirements.txt numpy ziglang
-.venv\Scripts\python pi/gateway.py
-.venv\Scripts\python tools/fake_esp32.py        (second terminal; also --tank-empty, --sensor-fail, --offline 20)
+esp32/      firmware (PlatformIO, C++)
+pi/         gateway: MQTT, SQLite, prediction, dashboard, photo AI
+ai/         training data, training, export to C++
+hardware/   wiring, parts, laser-cut box
+tools/      simulated board, whole-system test, mist maker test
+evidence/   logs from the real board
+docs/       design, setup, AI-use log
 ```
 
-## 4. AI
+## Limits
 
-A 7 -> 16 -> 4 network looks at the last 60 s and answers `normal`, `need_mist`, `need_vent` or `tank_empty`.
-It looks at the trend, which a single threshold cannot do:
+- The AI learned only from **simulated data**. Its accuracy on that data is 87.5 %. Its accuracy in a real grow house is not known yet.
+- Unplugging the humidity sensor and the photo AI were tested on a laptop, not yet on the real boards.
+- MQTT has no password. Use it only in a private network.
 
-- Mist is on but the humidity does not rise: `tank_empty` (the tank is empty, **or the door is open**).
-- Humidity drops much faster than usual: `need_mist`, earlier than the 80 % limit.
-- Humidity stays above 90 % for a minute: `need_vent`.
+## About
 
-It does not see the tank gauge. Two `tank_empty` answers in a row put the system in FAULT.
+Final project for ENG 318 Embedded Systems, Fulbright University Vietnam, Fall 2026.
 
-```
-python ai/simulate.py                                 simulated data
-python ai/from_db.py pi/greenhouse.db --session day1  real data from the gateway
-python ai/train.py && python ai/export_model.py && python ai/test_model.py
-```
-
-`ai/data/sim.csv` is not in Git; `simulate.py` makes the same file again (fixed random seed).
-The current model is trained on **simulated data only**; see `ai/data/report.txt`. Accuracy on the real grow house is not known yet.
-
-The DHT20 and the humidifier must share one small, partly closed box. In an open room the
-humidity does not rise while misting, and the AI then correctly reports `tank_empty` and stops
-with FAULT, usually during the second misting (100-140 s in our simulated tests). The same happens if the humidifier itself did not start.
-
-## 5. Tests
-
-```
-python -m unittest discover -s pi/tests    predictor, message checks, database
-python tools/e2e_test.py                   broker + gateway + simulated board
-python ai/test_model.py                    state machine rules; AI situations; C++ and Python AI give the same result (needs Node.js)
-```
-
-## Sources
-
-- `pi/rtos.py`, `find_period`/`predict_next` and the dashboard idea come from our LAB4.
-- Libraries: DHT20 (Rob Tillaart), LiquidCrystal_I2C, PubSubClient, ArduinoJson, Adafruit NeoPixel, Flask, paho-mqtt, NumPy.
-- AI tools were used; see `docs/AI_USAGE.md`.
+We used AI tools; the log is in [docs/AI_USAGE.md](docs/AI_USAGE.md). Libraries, reused code and references are in [docs/DESIGN.md](docs/DESIGN.md#sources).
