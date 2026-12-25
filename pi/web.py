@@ -3,6 +3,8 @@ import logging
 
 from flask import Flask, jsonify, render_template, request
 
+from vision import MushroomDetector
+
 logging.getLogger("werkzeug").setLevel(logging.ERROR)   # quiet terminal
 
 
@@ -25,6 +27,8 @@ def check_command(body):
 
 def create_app(gw):
     app = Flask(__name__)
+    app.config["MAX_CONTENT_LENGTH"] = 10 * 1024 * 1024
+    detector = MushroomDetector()
 
     @app.get("/")
     def index():
@@ -53,5 +57,19 @@ def create_app(gw):
         if error:
             return jsonify(ok=False, error=error), 503
         return jsonify(ok=True)
+
+    @app.post("/api/photo")
+    def api_photo():                      # the body is the photo itself (JPEG or PNG)
+        try:
+            result = detector.check(request.get_data())
+        except ValueError as e:
+            return jsonify(ok=False, error=str(e)), 400
+        except Exception as e:            # library or model file missing: the rest keeps working
+            gw.log("Vision", f"failed: {e}")
+            return jsonify(ok=False, error="photo AI is not installed on this gateway"), 503
+        text = f"{'mushroom' if result['mushroom'] else 'no mushroom'}, score {result['score']:.0%}"
+        gw.log("Vision", f"{text}, {result['ms']} ms")
+        gw.record("photo", text)
+        return jsonify(ok=True, **result)
 
     return app

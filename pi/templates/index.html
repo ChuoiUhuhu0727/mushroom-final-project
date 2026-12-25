@@ -63,6 +63,15 @@ th:first-child, td:first-child { text-align: left; }
   <span class="muted" id="cmdNote" role="status"></span>
 </div>
 
+<div class="card controls">
+  <h2>Mushroom photo check</h2>
+  <input type="file" id="photo" accept="image/*" hidden>
+  <button id="photoBtn">Take or choose a photo</button>
+  <img id="photoView" alt="The chosen photo" hidden style="height:120px; border-radius:6px">
+  <div><div id="photoAnswer" role="status" style="font-size:20px; font-weight:600"></div>
+    <div class="muted" id="photoNote">MobileNetV2 runs on the Raspberry Pi. The photo is not stored.</div></div>
+</div>
+
 <div class="controls"><label>History: <select id="minutes">
   <option value="10">10 minutes</option><option value="60" selected>1 hour</option>
   <option value="360">6 hours</option><option value="1440">24 hours</option></select></label>
@@ -203,6 +212,29 @@ $("mist").onclick = () => send("mist", status.telemetry.mist ? 0 : 1);
 $("fan").oninput = e => $("fanVal").textContent = e.target.value + " %";
 $("fan").onchange = e => { send("fan", +e.target.value); e.target.blur(); };
 $("reset").onclick = () => send("reset");
+
+// The browser makes the photo small first: quick to send, and iPhone HEIC photos become JPEG.
+$("photoBtn").onclick = () => $("photo").click();
+$("photo").onchange = async e => {
+  const file = e.target.files[0];
+  e.target.value = "";
+  if (!file) return;
+  $("photoAnswer").textContent = "checking…"; $("photoNote").textContent = "";
+  try {
+    const img = new Image();
+    img.src = URL.createObjectURL(file);
+    await img.decode();
+    const k = Math.min(1, 640 / Math.min(img.naturalWidth, img.naturalHeight)), c = document.createElement("canvas");
+    c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
+    c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+    URL.revokeObjectURL(img.src);
+    $("photoView").src = c.toDataURL("image/jpeg", .9); $("photoView").hidden = false;
+    const blob = await new Promise(ok => c.toBlob(ok, "image/jpeg", .9));
+    const a = await (await fetch("/api/photo", { method: "POST", body: blob })).json();
+    $("photoAnswer").textContent = !a.ok ? "Not checked: " + a.error : a.mushroom ? "Mushroom found" : "No mushroom seen";
+    if (a.ok) $("photoNote").textContent = `mushroom score ${Math.round(a.score * 100)} % · ${a.ms} ms on the gateway`;
+  } catch { $("photoAnswer").textContent = "Not checked: this photo could not be read or sent"; }
+};
 $("minutes").onchange = () => refreshHistory().catch(() => {});
 addEventListener("resize", drawAll);
 

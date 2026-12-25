@@ -1,0 +1,39 @@
+# SIMULATED on a laptop by tools/sim_unplug.py. NOT a board recording.
+# Code: the real fsm.h, ai_core.h and model.h of the firmware.
+# Readings: real ones from 2026-12-24_reassembled_check.txt; those between 20 s and 40 s
+# were replaced by failed reads, as if the DHT20 was unplugged and plugged in again.
+[300] [Sensor] t=24.6 h=70.0 tank=51%
+[300] [Control] IDLE -> MISTING (too dry) mist=1 fan=0
+[2300] [Sensor] t=24.6 h=70.0 tank=51%
+[4300] [Sensor] t=24.6 h=70.0 tank=51%
+[6300] [Sensor] t=24.6 h=70.0 tank=51%
+[8300] [Sensor] t=24.6 h=69.9 tank=51%
+[10300] [Sensor] t=24.6 h=70.0 tank=51%
+[12300] [Sensor] t=24.6 h=70.0 tank=51%
+[14300] [Sensor] t=24.6 h=70.2 tank=52%
+[16300] [Sensor] t=24.6 h=70.6 tank=52%
+[18300] [Sensor] t=24.6 h=70.8 tank=51%
+[20300] [Sensor] DHT20 read failed, tank=52%
+[22300] [Sensor] DHT20 read failed, tank=53%
+[24300] [Sensor] DHT20 read failed, tank=52%
+[24300] [Control] MISTING -> FAULT (sensor) mist=0 fan=0
+[26300] [Sensor] DHT20 read failed, tank=52%
+[28300] [Sensor] DHT20 read failed, tank=53%
+[30300] [Sensor] DHT20 read failed, tank=53%
+[32300] [Sensor] DHT20 read failed, tank=53%
+[34300] [Sensor] DHT20 read failed, tank=53%
+[36300] [Sensor] DHT20 read failed, tank=53%
+[38300] [Sensor] DHT20 read failed, tank=53%
+[40300] [Sensor] t=24.6 h=70.4 tank=53%
+[40300] [AI] gap in the data, window restarted
+[42300] [Sensor] t=24.6 h=70.4 tank=53%
+[44300] [Sensor] t=24.6 h=70.4 tank=53%
+[46300] [Sensor] t=24.6 h=70.3 tank=53%
+[48300] [Sensor] t=24.6 h=70.3 tank=53%
+[49800] [Control] FAULT -> IDLE (fault cleared) mist=0 fan=0
+[50300] [Sensor] t=24.6 h=70.2 tank=53%
+[52300] [Sensor] t=24.6 h=70.2 tank=54%
+[54300] [Sensor] t=24.6 h=70.1 tank=53%
+[54300] [Control] IDLE -> MISTING (too dry) mist=1 fan=0
+[56300] [Sensor] t=24.6 h=70.1 tank=53%
+[58300] [Sensor] t=24.6 h=70.1 tank=53%

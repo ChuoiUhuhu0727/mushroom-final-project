@@ -5,7 +5,7 @@ Smart Mushroom Grow House - Raspberry Pi gateway (also runs on a laptop)
   logger_task    : ingest_q -> SQLite (the only writer); finds state changes
   analytics_task : woken by a semaphore; predicts the next misting, 1-hour statistics
   watchdog_task  : no telemetry for 10 s -> ESP32 is offline
-  main thread    : Flask dashboard
+  main thread    : Flask dashboard, and the photo AI (vision.py)
 
 Run:  python3 gateway.py      then open  http://<pi-ip>:5000
 """

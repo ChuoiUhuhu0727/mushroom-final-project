@@ -1,0 +1,38 @@
+# Output of tools/sim_unplug.py on a laptop, 2026-12-25. SIMULATED. The "board" values are from the real logs of 23 and 24 Dec.
+
+Replay of 23 Dec: 79 readings, 6 missing in the middle and filled in
+  same   638.3 s  AI board need_mist 1.00, simulation ('need_mist', '1.00')
+  same   648.3 s  AI board need_mist 1.00, simulation ('need_mist', '1.00')
+  same   658.3 s  AI board need_mist 1.00, simulation ('need_mist', '1.00')
+  same   668.3 s  AI board tank_empty 0.66, simulation ('tank_empty', '0.63')
+  same   688.3 s  AI board tank_empty 0.79, simulation ('tank_empty', '0.77')
+  same   698.3 s  AI board tank_empty 0.93, simulation ('tank_empty', '0.92')
+  same   708.3 s  AI board tank_empty 0.70, simulation ('tank_empty', '0.70')
+  same   718.3 s  AI board tank_empty 0.74, simulation ('tank_empty', '0.71')
+  same   728.3 s  AI board tank_empty 0.86, simulation ('tank_empty', '0.87')
+  same   646.3 s  FAULT -> IDLE (fault cleared), simulation at 645.8 s
+  same   646.3 s  IDLE -> MISTING (too dry), simulation at 646.3 s
+  same   698.3 s  MISTING -> FAULT (ai_tank), simulation at 698.3 s
+
+Replay of 24 Dec: 65 readings, 5 missing in the middle and filled in
+  same    58.3 s  AI board tank_empty 0.63, simulation ('tank_empty', '0.66')
+  same    68.3 s  AI board tank_empty 0.57, simulation ('tank_empty', '0.58')
+  same    78.3 s  AI board need_mist 0.51, simulation ('need_mist', '0.52')
+  same    88.3 s  AI board tank_empty 0.57, simulation ('tank_empty', '0.59')
+  same   108.3 s  AI board tank_empty 0.82, simulation ('tank_empty', '0.83')
+  same   118.3 s  AI board need_mist 0.97, simulation ('need_mist', '0.97')
+  same   128.3 s  AI board need_mist 0.97, simulation ('need_mist', '1.00')
+  same    60.3 s  MISTING -> IDLE (60 s limit), simulation at 60.3 s
+  same   108.3 s  MISTING -> FAULT (ai_tank), simulation at 108.3 s
+
+REPLAY: 21 of 21 answers and state changes are the same as on the board
+
+1 failed reads in a row -> FAULT: False
+2 failed reads in a row -> FAULT: False
+3 failed reads in a row -> FAULT: True
+
+Mist maker unplugged, seconds from the start of misting to FAULT:
+  humidity falls 0 %/s: 138 s
+  humidity falls 0.01 %/s: 48 s
+  humidity falls 0.05 %/s: 38 s
+  humidity falls 0.2 %/s: 38 s

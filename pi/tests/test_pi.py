@@ -1,4 +1,5 @@
 """Run from the project folder:  python -m unittest discover -s pi/tests -v"""
+import io
 import os
 import sys
 import tempfile
@@ -9,7 +10,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 from gateway import parse_telemetry
 from predictor import find_period, predict_next
 from storage import Storage
-from web import check_command
+from web import check_command, create_app
 
 
 def times(intervals, start=1000.0):
@@ -76,6 +77,30 @@ class Database(unittest.TestCase):
             self.assertLess(len(s.history(24 * 60)), 3)  # 144 s slots: samples are averaged
             self.assertEqual(s.last_mistings(), [now])
             s._writer.close()
+
+
+class Photo(unittest.TestCase):
+    """The photo AI through the web API, without MQTT."""
+    def setUp(self):
+        class FakeGateway:
+            events = []
+            def log(self, task, text): pass
+            def record(self, kind, text): self.events.append((kind, text))
+        self.gw = FakeGateway()
+        self.web = create_app(self.gw).test_client()
+
+    def test_plain_picture_is_no_mushroom(self):
+        from PIL import Image
+        f = io.BytesIO()
+        Image.new("RGB", (640, 480), (90, 140, 200)).save(f, "JPEG")
+        a = self.web.post("/api/photo", data=f.getvalue())
+        self.assertEqual(a.status_code, 200)
+        self.assertFalse(a.json["mushroom"])
+        self.assertEqual(self.gw.events[-1][0], "photo")
+
+    def test_bad_file_is_refused(self):
+        for data in (b"", b"not a photo"):
+            self.assertEqual(self.web.post("/api/photo", data=data).status_code, 400)
 
 
 if __name__ == "__main__":
